@@ -784,7 +784,7 @@
       '<h3 class="ch-h2" style="margin-top:8px">You log these</h3>' +
       '<p class="fine">Tap Log points on the Missions tab. It counts right away.</p>' + rows(mine) +
       '<h3 class="ch-h2" style="margin-top:20px">These count on their own</h3>' +
-      '<p class="fine">Sign in to class like you always do. Check-ins come from Wodify on their own, usually the same day.</p>' + rows(auto) +
+      '<p class="fine">Sign in to class like you always do. Check-ins come from Wodify on their own, usually the same day. A personal training session counts the same as a class.</p>' + rows(auto) +
       '<p class="fine">Keep it honest. Coaches can take back anything that doesn’t check out.</p>' +
       '<p class="fine">Posting your workout? Tag @blackiron_athletics and add #BlackIron2027.</p>' +
       '<p class="fine">Your rank climbs with your points: ' + d.ranks.map(function (r) { return esc(r.name) + ' ' + r.min; }).join(', ') + '.</p>' +

@@ -159,6 +159,19 @@
       '<div class="field"><label for="ln">Note (optional)</label><input id="ln" type="text" maxlength="200" placeholder="Guest’s name, class time…"></div>' +
       '<button class="btn btn-y w100" type="submit">Add points</button></form></section>';
 
+    // A check-in Wodify did not record: a personal training session, a class or Open Gym.
+    // It scores exactly like a Wodify check-in, and one counts per day.
+    var minDay = (d.challenge && d.challenge.scoring_starts_on) || '';
+    var checkin = '<section class="card"><h2 class="ch-h2">Add a check-in</h2>' +
+      '<p class="fine">For a personal training session, or a class or Open Gym visit that didn’t get signed in. It counts the same as a Wodify check-in. One counts per day.</p>' +
+      '<form class="stack" data-form="checkin"><div class="field"><label for="cm">Member</label><select id="cm" required><option value="">Pick a member</option>' + memberOpts + '</select></div>' +
+      '<div class="field"><label for="cd">Day</label><input id="cd" type="date" required value="' + esc(d.today || '') + '"' + (minDay ? ' min="' + esc(minDay) + '"' : '') + (d.today ? ' max="' + esc(d.today) + '"' : '') + '></div>' +
+      '<fieldset class="field"><legend>What for</legend><div class="choice">' +
+      '<label><input type="radio" name="cw" value="pt" checked><span>Personal training</span></label>' +
+      '<label><input type="radio" name="cw" value="class"><span>Class</span></label>' +
+      '<label><input type="radio" name="cw" value="open_gym"><span>Open Gym</span></label></div></fieldset>' +
+      '<button class="btn btn-y w100" type="submit">Add check-in</button></form></section>';
+
     var flash = '<section class="card"><h2 class="ch-h2">Flash mission</h2>' +
       '<p class="fine">A surprise bonus that shows as a banner in everyone’s app until it closes.</p>' +
       '<form class="stack" data-form="flash"><div class="field"><label for="ft">Mission</label><input id="ft" type="text" maxlength="80" required placeholder="Holiday socks to class"></div>' +
@@ -185,7 +198,7 @@
       '<div class="grid2">' + check + shout + '</div>' +
       '<div class="row" style="margin-top:8px"><h2 class="ch-h1 grow" style="font-size:1.7rem">Recent logs</h2><span class="ch-chip">' + d.queue.length + ' logged</span></div>' +
       '<p class="fine">' + (admin ? 'You see every team.' : 'You see ' + esc(teamName(d.me.team_id) || 'your team') + '.') + ' Everything members log counts right away, so there is nothing to approve. If one doesn’t check out, take it back here. Photos are only seen by coaches.</p>' +
-      '<div class="grid2">' + queue + '</div>' + people + '<div class="grid2">' + log + flash + '</div>' + teams +
+      '<div class="grid2">' + queue + '</div>' + people + '<div class="grid2">' + log + checkin + '</div>' + flash + teams +
       '<a class="linkbtn" href="/challenge">Back to the app</a><a class="linkbtn" href="/challenge/tv" target="_blank" rel="noopener">Open the gym screen</a>');
     if (S.story) drawStory();
   }
@@ -331,6 +344,11 @@
     if (kind === 'log') {
       var c = ev.target.querySelector('input[name=cat]:checked');
       run(B.rpc('coach_log', { p_user: document.getElementById('lm').value, p_category: c.value, p_note: document.getElementById('ln').value || null }), 'Points added.');
+    } else if (kind === 'checkin') {
+      var cw = document.querySelector('input[name=cw]:checked');
+      B.rpc('add_checkin', { p_user: document.getElementById('cm').value, p_date: document.getElementById('cd').value || null, p_what: cw ? cw.value : 'pt' })
+        .then(function (r) { B.toast('Check-in added. +' + r.points + (r.points === 1 ? ' point.' : ' points.')); return load(); })
+        .catch(function (e) { B.toast(B.errMsg(e)); });
     } else if (kind === 'flash') {
       run(B.rpc('create_flash', { p_title: document.getElementById('ft').value, p_detail: document.getElementById('fd').value || null, p_hours: +document.getElementById('fh').value, p_points: +document.getElementById('fp').value }), 'Flash mission is live.');
     } else if (kind === 'move') {
