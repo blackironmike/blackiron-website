@@ -184,7 +184,7 @@
         'For the next eight weeks, your team is counting on you to walk through the door.',
         'It also carries us into the new gym in January, together.'] },
       { k: 'The short version', t: ['How you', 'earn points'], p: [
-        'Come to class. Sign in like you always do and it counts on its own: ' + pt('class', 2) + ' points a class, plus ' + pt('mission_bonus', 3) + ' more when you hit three in a week.',
+        'Come to class. Sign in like you always do and it counts on its own: ' + pt('class', 2) + ' points a class, ' + pt('open_gym', 1) + ' for Open Gym, plus ' + pt('mission_bonus', 3) + ' more when you show up three times in a week. Classes and Open Gym both count.',
         'Everything else, you log with the yellow Log points button: ' + ((cat('guest') || {}).logged_by === 'member' ? 'bring a guest (' + pt('guest', 5) + '), ' : '') + 'drop off a toy (' + pt('toy', 10) + '), train at home or on the road (' + pt('active', 2) + '), and take on the weekly challenges.',
         'Every point counts for you and for your team. Prizes along the way.',
         'One more thing. Put Rally Point on your home screen so it’s one tap away. The first screen shows you how.'] }

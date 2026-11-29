@@ -275,7 +275,8 @@ create function app.mission_count(p_uid uuid, m public.missions, p_status text) 
 language sql stable security definer set search_path = '' as $$
   select count(*)::int from public.entries e
   where e.challenge_id = m.challenge_id and e.user_id = p_uid and e.status = p_status
-    and e.category_key = m.category_key
+    -- Open Gym counts toward "Show up 3 times" (Coach Mike, Nov 29).
+    and (e.category_key = m.category_key or (m.category_key = 'class' and e.category_key = 'open_gym'))
     and case
       when m.is_flash then e.mission_id = m.id
       when (select c.per from public.point_categories c where c.challenge_id = m.challenge_id and c.key = m.category_key) = 'once' then true
