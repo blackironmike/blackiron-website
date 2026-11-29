@@ -9,6 +9,8 @@
   var B = window.BIA, sb = B.sb, esc = B.esc, avatar = B.avatar;
   var $app = document.getElementById('app');
   var S = { session: null, d: null, urls: {}, story: false, off: {}, roster: null, rosterTeam: 0, rm: null, fc: null };
+  // Every flash mission is worth the same. The database enforces it; this is only what the screen says.
+  var FLASH_POINTS = 5;
   var HANDLE = '@BLACKIRON_ATHLETICS';
 
   // Small per-device notes (who you already texted). Never required to work.
@@ -159,6 +161,19 @@
       '<div class="field"><label for="ln">Note (optional)</label><input id="ln" type="text" maxlength="200" placeholder="Guest’s name, class time…"></div>' +
       '<button class="btn btn-y w100" type="submit">Add points</button></form></section>';
 
+    // A check-in Wodify did not record: a personal training session, a class or Open Gym.
+    // It scores exactly like a Wodify check-in, and one counts per day.
+    var minDay = (d.challenge && d.challenge.scoring_starts_on) || '';
+    var checkin = '<section class="card"><h2 class="ch-h2">Add a check-in</h2>' +
+      '<p class="fine">For a personal training session, or a class or Open Gym visit that didn’t get signed in. It counts the same as a Wodify check-in. One counts per day.</p>' +
+      '<form class="stack" data-form="checkin"><div class="field"><label for="cm">Member</label><select id="cm" required><option value="">Pick a member</option>' + memberOpts + '</select></div>' +
+      '<div class="field"><label for="cd">Day</label><input id="cd" type="date" required value="' + esc(d.today || '') + '"' + (minDay ? ' min="' + esc(minDay) + '"' : '') + (d.today ? ' max="' + esc(d.today) + '"' : '') + '></div>' +
+      '<fieldset class="field"><legend>What for</legend><div class="choice">' +
+      '<label><input type="radio" name="cw" value="pt" checked><span>Personal training</span></label>' +
+      '<label><input type="radio" name="cw" value="class"><span>Class</span></label>' +
+      '<label><input type="radio" name="cw" value="open_gym"><span>Open Gym</span></label></div></fieldset>' +
+      '<button class="btn btn-y w100" type="submit">Add check-in</button></form></section>';
+
     // A flash mission belongs to the coach's own team: only that team sees it and can log it.
     // Coach Mike can also send one to everyone. One open at a time per team.
     var myTeam = d.teams.filter(function (t) { return t.id === d.me.team_id; })[0];
@@ -169,16 +184,16 @@
       ? '<form class="stack" data-form="flash"><div class="field"><label for="ft">Mission</label><input id="ft" type="text" maxlength="80" required placeholder="Holiday socks to class"></div>' +
         '<div class="field"><label for="fd">Details (optional)</label><input id="fd" type="text" maxlength="200" placeholder="Post the photo, log it here."></div>' +
         (admin ? '<div class="field"><label for="fa">Send to</label><select id="fa">' + (toTeam ? '<option value="team">' + esc(myTeam.name) + ' only</option>' : '') + '<option value="all">Everyone</option></select></div>' : '') +
-        '<div class="two"><div class="field"><label for="fh">Open for (hours)</label><input id="fh" type="number" min="1" max="168" value="48"></div>' +
-        '<div class="field"><label for="fp">Points</label><input id="fp" type="number" min="1" max="10" value="3"></div></div>' +
-        '<button class="btn btn-ghost w100" type="submit">Start flash mission</button></form>'
+        '<div class="field"><label for="fh">Open for (hours)</label><input id="fh" type="number" min="1" max="168" value="48"></div>' +
+        '<button class="btn btn-ghost w100" type="submit">Start flash mission, +' + FLASH_POINTS + '</button></form>'
       : '';
+    var worth = ' Every flash mission is worth ' + FLASH_POINTS + ' points.';
     var flashNote = !captain && !admin ? 'Only a team captain can start a flash mission.'
       : ownOpen ? esc(myTeam.name) + ' already has one open. Close it or wait for it to end before starting the next.' + (admin ? ' You can still send one to everyone.' : '')
       : captain && admin ? 'A surprise bonus. Send it to ' + esc(myTeam.name) + ' only, or to everyone. It shows at the top of the app until it closes.'
       : captain ? 'A surprise bonus for ' + esc(myTeam.name) + ' only. Your team sees it at the top of the app until it closes. Other teams never see it.'
       : 'A surprise bonus for everyone. It shows at the top of the app until it closes.';
-    var flash = '<section class="card"><h2 class="ch-h2">Flash mission</h2><p class="fine">' + flashNote + '</p>' + flashForm +
+    var flash = '<section class="card"><h2 class="ch-h2">Flash mission</h2><p class="fine">' + flashNote + (flashForm ? worth : '') + '</p>' + flashForm +
       (d.flash.length ? '<div class="list">' + d.flash.slice(0, 6).map(function (f) {
         var mine = admin || (captain && f.team_id === d.me.team_id), n = f.logged || 0;
         if (S.fc === f.id) {
@@ -206,7 +221,7 @@
       '<div class="grid2">' + check + shout + '</div>' +
       '<div class="row" style="margin-top:8px"><h2 class="ch-h1 grow" style="font-size:1.7rem">Recent logs</h2><span class="ch-chip">' + d.queue.length + ' logged</span></div>' +
       '<p class="fine">' + (admin ? 'You see every team.' : 'You see ' + esc(teamName(d.me.team_id) || 'your team') + '.') + ' Everything members log counts right away, so there is nothing to approve. If one doesn’t check out, take it back here. Photos are only seen by coaches.</p>' +
-      '<div class="grid2">' + queue + '</div>' + people + '<div class="grid2">' + log + flash + '</div>' + teams +
+      '<div class="grid2">' + queue + '</div>' + people + '<div class="grid2">' + log + checkin + '</div>' + flash + teams +
       '<a class="linkbtn" href="/challenge">Back to the app</a><a class="linkbtn" href="/challenge/tv" target="_blank" rel="noopener">Open the gym screen</a>');
     if (S.story) drawStory();
   }
@@ -355,9 +370,14 @@
     if (kind === 'log') {
       var c = ev.target.querySelector('input[name=cat]:checked');
       run(B.rpc('coach_log', { p_user: document.getElementById('lm').value, p_category: c.value, p_note: document.getElementById('ln').value || null }), 'Points added.');
+    } else if (kind === 'checkin') {
+      var cw = document.querySelector('input[name=cw]:checked');
+      B.rpc('add_checkin', { p_user: document.getElementById('cm').value, p_date: document.getElementById('cd').value || null, p_what: cw ? cw.value : 'pt' })
+        .then(function (r) { B.toast('Check-in added. +' + r.points + (r.points === 1 ? ' point.' : ' points.')); return load(); })
+        .catch(function (e) { B.toast(B.errMsg(e)); });
     } else if (kind === 'flash') {
       var fa = document.getElementById('fa'), all = !!fa && fa.value === 'all';
-      run(B.rpc('create_flash', { p_title: document.getElementById('ft').value, p_detail: document.getElementById('fd').value || null, p_hours: +document.getElementById('fh').value, p_points: +document.getElementById('fp').value, p_all: all }),
+      run(B.rpc('create_flash', { p_title: document.getElementById('ft').value, p_detail: document.getElementById('fd').value || null, p_hours: +document.getElementById('fh').value, p_points: FLASH_POINTS, p_all: all }),
         all ? 'Flash mission is live for everyone.' : 'Flash mission is live for your team.');
     } else if (kind === 'move') {
       run(B.rpc('move_member', { p_user: document.getElementById('mm').value, p_team: +document.getElementById('mt').value }), 'Moved.');

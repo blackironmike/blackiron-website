@@ -202,8 +202,11 @@ create table app.attendance (
   class_name text,
   -- One check-in is credited per member per day. A class beats Open Gym on the same day.
   kind text not null default 'class' check (kind in ('class', 'open_gym')),
+  -- Set when a coach added the check-in by hand (a personal training session, or a visit Wodify missed).
+  added_by uuid references auth.users(id) on delete set null,
   primary key (wodify_client_id, class_date)
 );
+create index attendance_added_by on app.attendance (added_by) where added_by is not null;
 -- Private: the day's workout as members and their guests see it. Preview level
 -- only: the main pieces exactly as Coach Mike wrote them, with no warm-up and
 -- no coach's notes. parts is [{"name": "...", "lines": ["...", "..."]}].
@@ -987,9 +990,11 @@ end $$;
 
 -- Flash missions belong to a team. A captain starts one and only their own team sees it and can
 -- log it. The admin can also send one to everyone (p_all). One open flash mission per team at a time.
+-- Every flash mission is worth 5 points, locked (Coach Mike, Nov 29). p_points is kept so older
+-- screens still call this cleanly. It is ignored.
 create function app.create_flash(p_title text, p_detail text, p_hours int, p_points int, p_all boolean) returns bigint
 language plpgsql security definer set search_path = '' as $$
-declare v_uid uuid := auth.uid(); v_ch smallint; v_id bigint; v_team smallint;
+declare v_uid uuid := auth.uid(); v_ch smallint; v_id bigint; v_team smallint; v_points constant int := 5;
 begin
   if not app.is_coach() then raise exception 'Coaches only.'; end if;
   if coalesce(trim(p_title), '') = '' then raise exception 'Give the mission a name.'; end if;
@@ -1007,7 +1012,7 @@ begin
   end if;
   insert into public.missions (challenge_id, week_no, title, detail, category_key, points_label, is_flash, opens_at, closes_at, status, created_by, team_id)
   values (v_ch, app.week_no(v_ch, app.today()), left(trim(p_title), 80), nullif(left(trim(coalesce(p_detail, '')), 200), ''),
-          'flash', greatest(1, least(coalesce(p_points, 3), 10)), true, now(),
+          'flash', v_points, true, now(),
           now() + make_interval(hours => greatest(1, least(coalesce(p_hours, 48), 168))), 'live', v_uid, v_team)
   returning id into v_id;
   return v_id;
@@ -1024,7 +1029,46 @@ begin
       where t.challenge_id = m.challenge_id and t.user_id = v_uid and t.is_captain and t.team_id = m.team_id) then
     raise exception 'You can only close your own team’s flash mission.';
   end if;
-  update public.missions set closes_at = now() where id = m.id and closes_at > now();
+  -- A second in the past, so nothing checking "open right now" in the same instant still reads it as open.
+  update public.missions set closes_at = now() - interval '1 second' where id = m.id and closes_at > now() - interval '1 second';
+end $$;
+
+-- A coach adds a check-in by hand: a personal training session, a class or Open Gym that Wodify
+-- did not record. It goes through the same door as a Wodify check-in, so it scores the same,
+-- counts toward the weekly mission and the streak, and one counts per day.
+create function app.add_checkin(p_user uuid, p_date date, p_what text) returns jsonb
+language plpgsql security definer set search_path = '' as $$
+declare
+  v_uid uuid := auth.uid(); ch public.challenges%rowtype; v_wid int; v_kind text; v_name text;
+  v_date date := coalesce(p_date, app.today()); v_before int; v_after int;
+begin
+  if not app.is_coach() then raise exception 'Coaches only.'; end if;
+  if p_what is null or p_what not in ('pt', 'class', 'open_gym') then raise exception 'Pick what the check-in was for.'; end if;
+  select * into ch from public.challenges where is_active limit 1;
+  if not exists (select 1 from public.team_members t where t.challenge_id = ch.id and t.user_id = p_user) then
+    raise exception 'That member hasn’t joined yet.';
+  end if;
+  if v_date > app.today() then raise exception 'That day hasn’t happened yet.'; end if;
+  if v_date < ch.scoring_starts_on or v_date > ch.ends_on then raise exception 'That day is outside Rally Point.'; end if;
+  select x.wodify_client_id into v_wid from public.profile_private x where x.id = p_user;
+  if v_wid is null then raise exception 'That member isn’t linked to Wodify yet.'; end if;
+  v_kind := case when p_what = 'open_gym' then 'open_gym' else 'class' end;
+  v_name := case p_what when 'pt' then 'Personal Training' when 'class' then 'Class' else 'Open Gym' end || ' (added by a coach)';
+  -- One check-in counts per day. The only change allowed is Open Gym becoming a class or a session.
+  if exists (select 1 from app.attendance a where a.wodify_client_id = v_wid and a.class_date = v_date
+             and (a.kind = 'class' or v_kind = 'open_gym')) then
+    raise exception 'They already have a check-in for that day. One counts per day.';
+  end if;
+  select coalesce(sum(e.points), 0) into v_before from public.entries e
+  where e.challenge_id = ch.id and e.user_id = p_user and e.status = 'approved';
+  insert into app.attendance (wodify_client_id, class_date, class_name, kind, added_by)
+  values (v_wid, v_date, v_name, v_kind, v_uid)
+  on conflict (wodify_client_id, class_date) do update
+    set kind = excluded.kind, class_name = excluded.class_name, added_by = excluded.added_by;
+  perform app.award_auto(p_user, ch.id);
+  select coalesce(sum(e.points), 0) into v_after from public.entries e
+  where e.challenge_id = ch.id and e.user_id = p_user and e.status = 'approved';
+  return jsonb_build_object('points', v_after - v_before, 'date', v_date, 'kind', v_kind);
 end $$;
 
 -- Service use (the daily Wodify pull): post class points and any bonuses they trigger, for everyone.
@@ -1058,6 +1102,7 @@ create function public.leaderboard() returns jsonb language sql security invoker
 create function public.tv_snapshot() returns jsonb language sql security invoker set search_path = '' as $$ select app.tv_snapshot() $$;
 create function public.workout_preview() returns jsonb language sql security invoker set search_path = '' as $$ select app.workout_preview() $$;
 create function public.reserve_identity() returns jsonb language sql security invoker set search_path = '' as $$ select app.reserve_identity() $$;
+create function public.add_checkin(p_user uuid, p_date date default null, p_what text default 'pt') returns jsonb language sql security invoker set search_path = '' as $$ select app.add_checkin(p_user, p_date, p_what) $$;
 create function public.admin_roster() returns jsonb language sql security invoker set search_path = '' as $$ select app.admin_roster() $$;
 create function public.remove_member(p_user uuid) returns void language sql security invoker set search_path = '' as $$ select app.remove_member(p_user) $$;
 create function public.restore_member(p_user uuid) returns void language sql security invoker set search_path = '' as $$ select app.restore_member(p_user) $$;
@@ -1067,7 +1112,7 @@ create function public.review_entry(p_id bigint, p_approve boolean) returns void
 create function public.coach_log(p_user uuid, p_category text, p_note text default null) returns jsonb language sql security invoker set search_path = '' as $$ select app.coach_log(p_user, p_category, p_note) $$;
 create function public.verify_person(p_user uuid, p_roster_email text default null) returns void language sql security invoker set search_path = '' as $$ select app.verify_person(p_user, p_roster_email) $$;
 create function public.move_member(p_user uuid, p_team smallint) returns void language sql security invoker set search_path = '' as $$ select app.move_member(p_user, p_team) $$;
-create function public.create_flash(p_title text, p_detail text default null, p_hours int default 48, p_points int default 3, p_all boolean default false) returns bigint language sql security invoker set search_path = '' as $$ select app.create_flash(p_title, p_detail, p_hours, p_points, p_all) $$;
+create function public.create_flash(p_title text, p_detail text default null, p_hours int default 48, p_points int default 5, p_all boolean default false) returns bigint language sql security invoker set search_path = '' as $$ select app.create_flash(p_title, p_detail, p_hours, p_points, p_all) $$;
 create function public.close_flash(p_mission bigint) returns void language sql security invoker set search_path = '' as $$ select app.close_flash(p_mission) $$;
 
 -- ------------------------------------------------------------------
@@ -1101,6 +1146,7 @@ to authenticated;
 grant execute on function public.invite_info(text), public.invite_click(text), public.tv_snapshot() to anon;
 grant execute on function public.workout_preview() to anon, authenticated;
 grant execute on function app.reserve_identity(), public.reserve_identity() to authenticated;
+grant execute on function app.add_checkin(uuid, date, text), public.add_checkin(uuid, date, text) to authenticated;
 grant execute on function app.admin_roster(), app.remove_member(uuid), app.restore_member(uuid),
   public.admin_roster(), public.remove_member(uuid), public.restore_member(uuid) to authenticated;
 

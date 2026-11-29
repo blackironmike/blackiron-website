@@ -185,7 +185,7 @@
         'It also carries us into the new gym in January, together.'] },
       { k: 'The short version', t: ['How you', 'earn points'], p: [
         'Come to class. Sign in like you always do and it counts on its own: ' + pt('class', 2) + ' points a class, plus ' + pt('mission_bonus', 3) + ' more when you hit three in a week.',
-        'Everything else, you log with the yellow Log points button: bring a guest (' + pt('guest', 5) + '), drop off a toy (' + pt('toy', 10) + '), train at home or on the road (' + pt('active', 2) + '), and take on the weekly challenges.',
+        'Everything else, you log with the yellow Log points button: ' + ((cat('guest') || {}).logged_by === 'member' ? 'bring a guest (' + pt('guest', 5) + '), ' : '') + 'drop off a toy (' + pt('toy', 10) + '), train at home or on the road (' + pt('active', 2) + '), and take on the weekly challenges.',
         'Every point counts for you and for your team. Prizes along the way.',
         'One more thing. Put Rally Point on your home screen so it’s one tap away. The first screen shows you how.'] }
     ];
@@ -289,7 +289,7 @@
       }).join('') + '</div></section>';
   }
   // Where the points came from, and week by week. Lives on the Me tab above the log.
-  var PT_GROUPS = [['Classes and Open Gym', ['class', 'open_gym']], ['Active anywhere', ['active']], ['Missions and bonuses', ['mission_bonus', 'clean_sweep', 'in_class', 'social', 'flash']],
+  var PT_GROUPS = [['Classes and Open Gym', ['class', 'open_gym']], ['Active anywhere', ['active']], ['Missions and bonuses', ['mission_bonus', 'clean_sweep', 'in_class', 'social', 'flash', 'names', 'team_class', 'steps', 'new_door', 'january']],
     ['Guests', ['guest']], ['Toy drop', ['toy']], ['Sign-up and profile', ['original', 'profile']]];
   function pointsCards() {
     var st = stats(), d = S.d, used = {}, rows = PT_GROUPS.map(function (g) {
@@ -658,7 +658,7 @@
     var fl = L.mission ? d.flash.filter(function (f) { return f.id === L.mission; })[0] : null;
     var pts = (fl ? fl.points : c.points) * (dbl ? 2 : 1);
     openSheet('Log points',
-      '<p class="fine">Class check-ins count on their own from Wodify, usually by the next morning. Everything else you can earn is here.</p>' +
+      '<p class="fine">Class check-ins count on their own from Wodify, usually the same day. Everything else you can earn is here.</p>' +
       (L.opts.length > 1 ? '<div class="pick">' + L.opts.map(function (x, k) {
         return '<button type="button" data-pick="' + k + '" aria-pressed="' + (x.key === L.cat && x.mission === L.mission) + '"' + (x.open ? '' : ' aria-disabled="true"') + '><b>' + esc(x.label) + '</b><small>' + esc(x.hint || '') + '</small><span class="val">+' + x.points + '</span></button>';
       }).join('') + '</div>' : '<p class="item-t">' + esc(fl ? fl.title : c.label) + '</p>') +
@@ -703,7 +703,7 @@
         '<a class="btn btn-ghost" id="mail" href="mailto:?subject=' + encodeURIComponent('Come train with me at Black Iron') + '&body=' + encodeURIComponent(text) + '">Email</a></div>' +
         '<button class="btn btn-ghost w100" data-act="copy-invite">Copy message</button>' +
         '<a class="linkbtn" href="' + esc(link) + '" target="_blank" rel="noopener">Preview your page</a>' +
-        '<p class="fine">When your guest shows up, log it under Log points or tell a coach. Each guest is ' + ((cat('guest') || {}).points || 5) + ' points.</p>');
+        ((cat('guest') || {}).logged_by === 'member' ? '<p class="fine">When your guest shows up, log it under Log points or tell a coach. Each guest is ' + ((cat('guest') || {}).points || 5) + ' points.</p>' : ''));
     }).catch(function (e) { openSheet('Invite a friend', '<p class="err">' + esc(B.errMsg(e)) + '</p>'); });
   }
 
@@ -786,7 +786,7 @@
       '<h3 class="ch-h2" style="margin-top:8px">You log these</h3>' +
       '<p class="fine">Tap Log points on the Missions tab. It counts right away.</p>' + rows(mine) +
       '<h3 class="ch-h2" style="margin-top:20px">These count on their own</h3>' +
-      '<p class="fine">Sign in to class like you always do. Check-ins come from Wodify on their own, usually the same day.</p>' + rows(auto) +
+      '<p class="fine">Sign in to class like you always do. Check-ins come from Wodify on their own, usually the same day. A personal training session counts the same as a class.</p>' + rows(auto) +
       '<p class="fine">Keep it honest. Coaches can take back anything that doesn’t check out.</p>' +
       '<p class="fine">Posting your workout? Tag @blackiron_athletics and add #BlackIron2027.</p>' +
       '<p class="fine">Your rank climbs with your points: ' + d.ranks.map(function (r) { return esc(r.name) + ' ' + r.min; }).join(', ') + '.</p>' +
