@@ -619,8 +619,10 @@
         var c = cat(e.category_key) || { label: e.category_key };
         var st = e.status === 'approved' ? '' : e.status === 'pending' ? 'Coach reviewing' : 'Not counted';
         return '<div class="item"><span class="grow"><span class="item-t">' + esc(c.label) + '</span><br><span class="item-s">' + esc(B.fmtDay(e.activity_date, { month: 'short', day: 'numeric' })) +
-          (st ? ' · ' + st : '') + (e.team_only ? ' · Team points' : '') + '</span></span><span class="val">' + (e.status === 'declined' ? '0' : '+' + e.points) + '</span></div>';
-      }).join('') + '</div>' : '<p class="fine">Nothing logged yet.</p>') + '</section>';
+          (st ? ' · ' + st : '') + (e.team_only ? ' · Team only' : '') + '</span></span><span class="val">' + (e.status === 'declined' ? '0' : '+' + e.points + (e.team_only ? ' team' : '')) + '</span></div>';
+      }).join('') + '</div>' : '<p class="fine">Nothing logged yet.</p>') +
+        // Members add up their log and expect it to match their points. Say up front what doesn't count toward theirs.
+        (d.entries.some(function (e) { return e.team_only; }) ? '<p class="fine">Your points are everything here except the ones marked team. Those count only for your team.</p>' : '') + '</section>';
     }
     return h + '<button class="linkbtn" data-act="signout">Sign out</button><button class="linkbtn" data-act="delete">Delete my account</button>';
   }
