@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-11-22.3",
+  version: "2026-11-29.1",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -77,19 +77,15 @@ window.TV_CONFIG = {
     },
 
     {
-      // Thanksgiving week, from the Wodify calendar. Comes down after Sunday.
-      id: "holiday-hours", type: "hours", seconds: 12, until: "2026-11-29", skull: "off",
-      eyebrow: "Thanksgiving week",
-      title: ["Holiday", "~hours.~"],
-      lead: "Class times below. Open gym runs like normal between classes and after hours.",
-      days: [
-        { date: "2026-11-25", times: ["8:30 AM", "9:30 AM", "12:00 PM", "4:30 PM"] },
-        { date: "2026-11-26", big: "Open gym", note: "All day. No classes. Happy Thanksgiving." },
-        { date: "2026-11-27", times: ["8:30 AM", "9:30 AM"], note: "Mornings only" },
-        { date: "2026-11-28", times: ["9:30 AM"], note: "Regular Saturday" },
-        { date: "2026-11-29", big: "Open gym", note: "All day" }
+      // Week 2 missions, from the Rally Point app. Comes down after Sunday.
+      id: "w2-missions", type: "columns", seconds: 12, from: "2026-11-30", until: "2026-12-06", cycle: true,
+      title: "Week 2 ~missions~",
+      columns: [
+        { heading: "Meet your people", items: ["Learn two names", "Train with two teammates", "A photo with your coach"] },
+        { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "10,000 steps in a day", "Drop off a toy, 10 points"] },
+        { heading: "Look ahead", items: ["A photo at Suite 110", "One line for January", "The in-class challenge"] }
       ],
-      footer: "chips"
+      note: "Log every mission in the app: blackironathletics.com/challenge"
     },
 
     {

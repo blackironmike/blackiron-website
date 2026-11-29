@@ -442,7 +442,7 @@
       h += '<div class="blk">' + (b.head ? '<div class="bh">' + md(b.head) + '</div>' : '') +
         '<ul>' + (b.items || []).map(function (it) { return '<li>' + md(it) + '</li>'; }).join('') + '</ul></div>';
     });
-    if (s.levels && s.levels.length) h += '<div class="lvls">' + s.levels.map(function (l) { return '<div class="lv"><span>L' + esc(l[0]) + '</span>' + md(l[1]) + '</div>'; }).join('') + '</div>';
+    if (s.levels && s.levels.length) h += '<div class="lvls">' + s.levels.map(function (l) { return '<div class="lv"><span>' + (/^\d/.test(l[0]) ? 'L' : '') + esc(l[0]) + '</span>' + md(l[1]) + '</div>'; }).join('') + '</div>';
     if (s.notes) h += '<div class="note"><b>Notes</b>' + md(s.notes) + '</div>';
     return h;
   }
