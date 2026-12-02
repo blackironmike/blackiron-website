@@ -549,6 +549,11 @@
   }
   // Team colors: a stripe on the photo, the same color for a team everywhere it shows.
   function stripe(teamId, html, cls) { return '<span class="tstripe t' + B.teamNo(S.d.teams, teamId) + (cls ? ' ' + cls : '') + '">' + html + '</span>'; }
+  // How many of a capped category the member has logged so far, from their points in it.
+  function qtyLogged(key) {
+    var c = cat(key), p = ((S.d.stats || {}).by_cat || {})[key] || 0;
+    return c && c.points ? Math.round(p / c.points) : 0;
+  }
   function teamBars(field) {
     var teams = B.placed(S.d.teams), mine = S.d.membership.team_id;
     if (field === 'members') teams = S.d.teams.slice().sort(function (a, b) { return b.members - a.members; });
@@ -618,7 +623,7 @@
       h += '<section class="card"><h2 class="ch-h2">Your log</h2>' + (d.entries.length ? '<div class="list">' + d.entries.map(function (e) {
         var c = cat(e.category_key) || { label: e.category_key };
         var st = e.status === 'approved' ? '' : e.status === 'pending' ? 'Coach reviewing' : 'Not counted';
-        return '<div class="item"><span class="grow"><span class="item-t">' + esc(c.label) + '</span><br><span class="item-s">' + esc(B.fmtDay(e.activity_date, { month: 'short', day: 'numeric' })) +
+        return '<div class="item"><span class="grow"><span class="item-t">' + esc(c.label) + (e.quantity > 1 ? ' · ' + e.quantity + (e.category_key === 'toy' ? ' toys' : '') : '') + '</span><br><span class="item-s">' + esc(B.fmtDay(e.activity_date, { month: 'short', day: 'numeric' })) +
           (st ? ' · ' + st : '') + (e.team_only ? ' · Team only' : '') + '</span></span><span class="val">' + (e.status === 'declined' ? '0' : '+' + e.points + (e.team_only ? ' team' : '')) + '</span></div>';
       }).join('') + '</div>' : '<p class="fine">Nothing logged yet.</p>') +
         // Members add up their log and expect it to match their points. Say up front what doesn't count toward theirs.
@@ -659,12 +664,18 @@
     var dbl = (d.weeks.filter(function (w) { return w.week_no === d.week_no; })[0] || {}).double_category === c.key;
     var fl = L.mission ? d.flash.filter(function (f) { return f.id === L.mission; })[0] : null;
     var pts = (fl ? fl.points : c.points) * (dbl ? 2 : 1);
+    // Toys can be logged several at a time: one photo, a quantity (Coach Mike, Dec 2).
+    var multi = c.per === 'any' && !!c.max_total;
+    var left = multi ? Math.max(0, c.max_total - qtyLogged(c.key)) : 0;
     openSheet('Log points',
       '<p class="fine">Class check-ins count on their own from Wodify, usually the same day. Everything else you can earn is here.</p>' +
       (L.opts.length > 1 ? '<div class="pick">' + L.opts.map(function (x, k) {
         return '<button type="button" data-pick="' + k + '" aria-pressed="' + (x.key === L.cat && x.mission === L.mission) + '"' + (x.open ? '' : ' aria-disabled="true"') + '><b>' + esc(x.label) + '</b><small>' + esc(x.hint || '') + '</small><span class="val">+' + x.points + '</span></button>';
       }).join('') + '</div>' : '<p class="item-t">' + esc(fl ? fl.title : c.label) + '</p>') +
       '<form class="stack" data-form="log">' +
+      (multi && left > 1 ? '<div class="field"><label for="lq">How many ' + (c.key === 'toy' ? 'toys' : '') + '?</label><select id="lq">' +
+        Array.apply(null, Array(Math.min(10, left))).map(function (_, k) { return '<option value="' + (k + 1) + '">' + (k + 1) + ' · +' + pts * (k + 1) + '</option>'; }).join('') +
+        '</select><small class="fine">' + left + ' left of ' + c.max_total + '. One photo covers them all.</small></div>' : '') +
       (c.per === 'day' ? '<fieldset class="field"><legend>When</legend><div class="choice">' +
         '<label><input type="radio" name="day" value="' + d.today + '" checked><span>Today</span></label>' +
         '<label><input type="radio" name="day" value="' + B.addDays(d.today, -1) + '"><span>Yesterday</span></label></div></fieldset>' : '') +
@@ -1036,7 +1047,7 @@
       busy(true, 'Sending…');
       var upl = L.photo ? B.resizeImage(L.photo, { max: 1600 }).then(function (b) { return B.upload('proof', S.session.user.id, b); }) : Promise.resolve(null);
       upl.then(function (path) {
-        return B.rpc('submit_entry', { p_category: L.cat, p_date: day ? day.value : S.d.today, p_photo: path, p_link: link ? link.trim() : null, p_caption: document.getElementById('lc').value, p_mission: L.mission });
+        return B.rpc('submit_entry', { p_category: L.cat, p_date: day ? day.value : S.d.today, p_photo: path, p_link: link ? link.trim() : null, p_caption: document.getElementById('lc').value, p_mission: L.mission, p_qty: +((document.getElementById('lq') || {}).value || 1) });
       }).then(function (r) { closeSheet(); B.toast('Logged. +' + r.points + '.'); return load(); }).catch(function (e) { lfail(B.errMsg(e)); });
     }
   });

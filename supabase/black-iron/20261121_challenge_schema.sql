@@ -152,6 +152,8 @@ create table public.entries (
   photo_path text,
   link_url text check (char_length(link_url) <= 500),
   caption text check (char_length(caption) <= 200),
+  -- How many in one log, for toys (Coach Mike, Dec 2). Points already include it; limits count it.
+  quantity smallint not null default 1 check (quantity between 1 and 10),
   auto_approved boolean not null default false,
   reviewed_by uuid,
   reviewed_at timestamptz,
@@ -471,7 +473,7 @@ begin
     'entries', (select coalesce(jsonb_agg(s.x order by s.created_at desc), '[]'::jsonb) from (
                   select e.created_at, jsonb_build_object('id', e.id, 'category_key', e.category_key, 'points', e.points,
                     'status', e.status, 'activity_date', e.activity_date, 'created_at', e.created_at,
-                    'caption', e.caption, 'team_only', e.team_only, 'week_no', e.week_no) as x
+                    'caption', e.caption, 'team_only', e.team_only, 'week_no', e.week_no, 'quantity', e.quantity) as x
                   from public.entries e where e.challenge_id = ch.id and e.user_id = v_uid
                   order by e.created_at desc limit 40) s),
     'points', (select coalesce(sum(e.points), 0) from public.entries e
@@ -544,13 +546,13 @@ create function app.mark_revealed() returns void language sql security definer s
   update public.team_members set revealed = true where user_id = (select auth.uid())
 $$;
 
-create function app.submit_entry(p_category text, p_date date, p_photo text, p_link text, p_caption text, p_mission bigint)
+create function app.submit_entry(p_category text, p_date date, p_photo text, p_link text, p_caption text, p_mission bigint, p_qty int)
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   v_uid uuid := auth.uid();
   ch public.challenges%rowtype; tm public.team_members%rowtype; c public.point_categories%rowtype; m public.missions%rowtype;
   v_today date := app.today(); v_date date := coalesce(p_date, app.today());
-  v_wk int; v_pts int; v_id bigint; v_dbl text;
+  v_wk int; v_pts int; v_id bigint; v_dbl text; v_qty int := coalesce(p_qty, 1); v_have int;
 begin
   if v_uid is null then raise exception 'Sign in first.'; end if;
   perform pg_advisory_xact_lock(74202, hashtext(v_uid::text));
@@ -567,6 +569,9 @@ begin
   if v_date < ch.starts_on or (v_date < ch.scoring_starts_on and not c.allowed_pre) then
     raise exception 'That day was before scoring started.';
   end if;
+  -- More than one at a time only where a category counts every time (toys).
+  if v_qty < 1 or v_qty > 10 then raise exception 'Pick a number from 1 to 10.'; end if;
+  if v_qty > 1 and c.per <> 'any' then raise exception 'That one is logged one at a time.'; end if;
   v_wk := app.week_no(ch.id, v_date);
 
   if p_photo is not null and p_photo not like v_uid::text || '/%' then raise exception 'That photo didn’t upload correctly. Try again.'; end if;
@@ -592,22 +597,26 @@ begin
       raise exception 'You already logged this one.';
     end if;
   end if;
-  if c.max_total is not null and (select count(*) from public.entries e where e.challenge_id = ch.id and e.user_id = v_uid
-      and e.category_key = c.key and e.status <> 'declined') >= c.max_total then
-    raise exception 'You’ve hit the limit for that one.';
+  if c.max_total is not null then
+    select coalesce(sum(e.quantity), 0) into v_have from public.entries e
+    where e.challenge_id = ch.id and e.user_id = v_uid and e.category_key = c.key and e.status <> 'declined';
+    if v_have >= c.max_total then raise exception 'You’ve hit the limit for that one.'; end if;
+    if v_have + v_qty > c.max_total then
+      raise exception 'You can log % more. The limit is % in all.', c.max_total - v_have, c.max_total;
+    end if;
   end if;
 
   select w.double_category into v_dbl from public.weeks w where w.challenge_id = ch.id and w.week_no = v_wk;
   v_pts := coalesce(case when c.per = 'mission' then nullif(m.points_label, 0) end, c.points)
-           * case when v_dbl = c.key then 2 else 1 end;
+           * case when v_dbl = c.key then 2 else 1 end * v_qty;
 
   insert into public.entries (challenge_id, user_id, team_id, category_key, mission_id, week_no, activity_date, points,
-                              team_only, status, source, photo_path, link_url, caption)
+                              team_only, status, source, photo_path, link_url, caption, quantity)
   values (ch.id, v_uid, tm.team_id, c.key, case when c.per = 'mission' then m.id end, v_wk, v_date, v_pts,
-          c.team_only, 'approved', 'member', p_photo, p_link, nullif(trim(left(coalesce(p_caption, ''), 200)), ''))
+          c.team_only, 'approved', 'member', p_photo, p_link, nullif(trim(left(coalesce(p_caption, ''), 200)), ''), v_qty)
   returning id into v_id;
   -- No approval step: what a member logs counts right away. A coach can take it back with review_entry.
-  return jsonb_build_object('id', v_id, 'points', v_pts, 'status', 'approved');
+  return jsonb_build_object('id', v_id, 'points', v_pts, 'status', 'approved', 'quantity', v_qty);
 end $$;
 
 create function app.my_invite() returns text language plpgsql security definer set search_path = '' as $$
@@ -901,7 +910,7 @@ begin
   if v_today < ch.starts_on or v_today > ch.ends_on or (v_today < ch.scoring_starts_on and not c.allowed_pre) then
     raise exception 'That isn’t open for points right now.';
   end if;
-  if c.max_total is not null and (select count(*) from public.entries e where e.challenge_id = ch.id and e.user_id = p_user
+  if c.max_total is not null and (select coalesce(sum(e.quantity), 0) from public.entries e where e.challenge_id = ch.id and e.user_id = p_user
       and e.category_key = c.key and e.status <> 'declined') >= c.max_total then
     raise exception 'They’ve hit the limit for that one.';
   end if;
@@ -1094,8 +1103,8 @@ $$;
 create function public.bootstrap() returns jsonb language sql security invoker set search_path = '' as $$ select app.bootstrap() $$;
 create function public.join_challenge() returns jsonb language sql security invoker set search_path = '' as $$ select app.join_challenge() $$;
 create function public.mark_revealed() returns void language sql security invoker set search_path = '' as $$ select app.mark_revealed() $$;
-create function public.submit_entry(p_category text, p_date date default null, p_photo text default null, p_link text default null, p_caption text default null, p_mission bigint default null)
-  returns jsonb language sql security invoker set search_path = '' as $$ select app.submit_entry(p_category, p_date, p_photo, p_link, p_caption, p_mission) $$;
+create function public.submit_entry(p_category text, p_date date default null, p_photo text default null, p_link text default null, p_caption text default null, p_mission bigint default null, p_qty int default 1)
+  returns jsonb language sql security invoker set search_path = '' as $$ select app.submit_entry(p_category, p_date, p_photo, p_link, p_caption, p_mission, p_qty) $$;
 create function public.my_invite() returns text language sql security invoker set search_path = '' as $$ select app.my_invite() $$;
 create function public.invite_info(p_code text) returns jsonb language sql security invoker set search_path = '' as $$ select app.invite_info(p_code) $$;
 create function public.invite_click(p_code text) returns void language sql security invoker set search_path = '' as $$ select app.invite_click(p_code) $$;
@@ -1130,7 +1139,7 @@ grant update (display_name, photo_path, why_i_train, usual_class, show_on_tv, ad
 
 grant execute on function
   app.today(), app.is_verified(), app.is_coach(), app.is_admin(), app.can_view_proof(text),
-  app.bootstrap(), app.join_challenge(), app.mark_revealed(), app.submit_entry(text, date, text, text, text, bigint),
+  app.bootstrap(), app.join_challenge(), app.mark_revealed(), app.submit_entry(text, date, text, text, text, bigint, int),
   app.my_invite(), app.invite_info(text), app.invite_click(text), app.leaderboard(), app.tv_snapshot(), app.delete_my_account(),
   app.coach_home(), app.review_entry(bigint, boolean), app.coach_log(uuid, text, text), app.verify_person(uuid, text),
   app.move_member(uuid, smallint), app.create_flash(text, text, int, int, boolean), app.close_flash(bigint)
@@ -1139,7 +1148,7 @@ grant execute on function app.can_view_proof(text), app.invite_info(text), app.i
 grant execute on function app.workout_preview() to anon, authenticated;
 
 grant execute on function
-  public.bootstrap(), public.join_challenge(), public.mark_revealed(), public.submit_entry(text, date, text, text, text, bigint),
+  public.bootstrap(), public.join_challenge(), public.mark_revealed(), public.submit_entry(text, date, text, text, text, bigint, int),
   public.my_invite(), public.invite_info(text), public.invite_click(text), public.leaderboard(), public.tv_snapshot(), public.delete_my_account(),
   public.coach_home(), public.review_entry(bigint, boolean), public.coach_log(uuid, text, text), public.verify_person(uuid, text),
   public.move_member(uuid, smallint), public.create_flash(text, text, int, int, boolean), public.close_flash(bigint)
