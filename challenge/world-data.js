@@ -51,11 +51,15 @@
       }
     });
     if (lapM > 0) t += '<line class="atw-done" x1="1000" x2="' + here.toFixed(1) + '" y1="' + y + '" y2="' + y + '"/>';
-    t += '<line class="atw-home" x1="1000" x2="1000" y1="' + (y - 16) + '" y2="' + (y + 8) + '"/>';
-    t += '<text class="atw-lab atw-lab-w" x="1000" y="' + (y - 21) + '" text-anchor="middle">FRISCO</text>';
+    // The gym sits on the seam between two copies of the strip, so its marker is drawn on top of both.
+    var home = [0, 1000].map(function (hx) {
+      return '<line class="atw-home" x1="' + hx + '" x2="' + hx + '" y1="' + (y - 16) + '" y2="' + (y + 8) + '"/>' +
+        '<text class="atw-lab atw-lab-w" x="' + hx + '" y="' + (y - 31) + '" text-anchor="middle">BLACK IRON ATHLETICS</text>' +
+        '<text class="atw-lab" x="' + hx + '" y="' + (y - 21) + '" text-anchor="middle">FRISCO, TX</text>';
+    }).join('');
     return '<svg class="atw-map" viewBox="0 0 1000 300" role="img" aria-label="World map centered on where we are, with our route along latitude 33 north">' +
       '<defs><g id="atw-tile">' + t + '</g></defs>' +
-      '<g transform="translate(' + (500 - here).toFixed(1) + ')"><use href="#atw-tile" x="-1000"/><use href="#atw-tile"/><use href="#atw-tile" x="1000"/></g>' +
+      '<g transform="translate(' + (500 - here).toFixed(1) + ')"><use href="#atw-tile" x="-1000"/><use href="#atw-tile"/><use href="#atw-tile" x="1000"/>' + home + '</g>' +
       '<circle class="atw-pulse" cx="500" cy="' + y + '" r="5"/><circle class="atw-dot" cx="500" cy="' + y + '" r="4.5"/></svg>';
   }
 
