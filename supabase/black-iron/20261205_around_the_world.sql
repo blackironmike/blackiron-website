@@ -20,6 +20,8 @@
 create table public.atw_config (
   id boolean primary key default true check (id),
   bike_multiplier numeric(3,2) not null default 1.00 check (bike_multiplier > 0 and bike_multiplier <= 1),
+  -- Kickoff. Nothing can be logged before this day, and work done before it does not count.
+  starts_on date not null default date '2027-01-01',
   updated_by uuid references auth.users(id) on delete set null,
   updated_at timestamptz not null default now()
 );
@@ -108,7 +110,8 @@ create function app.atw_state() returns jsonb language sql stable security defin
     'athletes', t.athletes,
     'started_on', t.started_on,
     'today', app.today(),
-    'bike_multiplier', (select c.bike_multiplier from public.atw_config c))
+    'bike_multiplier', (select c.bike_multiplier from public.atw_config c),
+    'starts_on', (select c.starts_on from public.atw_config c))
   from t cross join l
   join public.atw_legs g on t.total_m % l.lap_total >= g.start_m and t.total_m % l.lap_total < g.end_m
 $$;
@@ -161,7 +164,7 @@ create function app.atw_log(p_mode text, p_meters int, p_source text, p_date dat
 returns jsonb language plpgsql security definer set search_path = '' as $$
 declare
   v_uid uuid := auth.uid(); v_user uuid; v_today date := app.today();
-  v_cap int; v_mult numeric; v_total bigint; v_lap bigint; v_pos bigint;
+  v_cap int; v_mult numeric; v_start date; v_total bigint; v_lap bigint; v_pos bigint;
   leg public.atw_legs%rowtype; v_counted int; v_id bigint;
 begin
   if v_uid is null then raise exception 'Sign in first.'; end if;
@@ -185,7 +188,9 @@ begin
   if p_date > v_today then raise exception 'That date is in the future.'; end if;
 
   -- Everyone who logs or removes waits here in turn.
-  select c.bike_multiplier into strict v_mult from public.atw_config c where c.id for update;
+  select c.bike_multiplier, c.starts_on into strict v_mult, v_start from public.atw_config c where c.id for update;
+  if v_today < v_start then raise exception 'The trip starts on %.', to_char(v_start, 'FMMonth FMDD'); end if;
+  if p_date < v_start then raise exception 'Only work from % on counts.', to_char(v_start, 'FMMonth FMDD'); end if;
 
   select coalesce(sum(e.counted_m), 0) into v_total from public.atw_entries e;
   select max(g.end_m) into v_lap from public.atw_legs g;
