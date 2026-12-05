@@ -35,25 +35,28 @@
   }
   function x(m) { return 1000 * (1 - m / TOTAL); }
 
-  // The map. viewBox 0 0 1000 300, cut at the gym's meridian, so the trip reads right to left.
+  // The map. viewBox 0 0 1000 300. The world is drawn as a strip that repeats, and the strip
+  // slides so our position is always in the middle. The trip reads right to left.
   // Land legs are a solid line, water legs are dotted, and the part we have covered is Forge.
+  // Water legs are named above the line and land legs below it, on two rows, so names never collide.
   function map(legs, lapM) {
-    var y = ROUTE_Y, here = x(lapM), h = '';
-    h += '<svg class="atw-map" viewBox="0 0 1000 300" role="img" aria-label="World map with our route along latitude 33 north">';
-    h += '<path class="atw-land" d="' + window.BIA_WORLD_LAND + '"/>';
+    var y = ROUTE_Y, here = x(lapM), t = '', row = 0;
+    t += '<path class="atw-land" d="' + window.BIA_WORLD_LAND + '"/>';
     legs.forEach(function (g) {
-      h += '<line class="' + (g.land ? 'atw-l' : 'atw-w') + '" x1="' + x(g.s).toFixed(1) + '" x2="' + x(g.e).toFixed(1) + '" y1="' + y + '" y2="' + y + '"/>';
-      h += '<line class="atw-tick" x1="' + x(g.e).toFixed(1) + '" x2="' + x(g.e).toFixed(1) + '" y1="' + (y - 5) + '" y2="' + (y + 5) + '"/>';
+      t += '<line class="' + (g.land ? 'atw-l' : 'atw-w') + '" x1="' + x(g.s).toFixed(1) + '" x2="' + x(g.e).toFixed(1) + '" y1="' + y + '" y2="' + y + '"/>';
+      t += '<line class="atw-tick" x1="' + x(g.e).toFixed(1) + '" x2="' + x(g.e).toFixed(1) + '" y1="' + (y - 5) + '" y2="' + (y + 5) + '"/>';
       if (g.e - g.s > 1500000) {
-        h += '<text class="atw-lab" x="' + ((x(g.s) + x(g.e)) / 2).toFixed(1) + '" y="' + (y + 19) + '" text-anchor="middle">' + g.name.toUpperCase() + '</text>';
+        var ly = g.land ? y + 19 + (row++ % 2) * 11 : y - 11;
+        t += '<text class="atw-lab" x="' + ((x(g.s) + x(g.e)) / 2).toFixed(1) + '" y="' + ly + '" text-anchor="middle">' + g.name.toUpperCase() + '</text>';
       }
     });
-    if (lapM > 0) h += '<line class="atw-done" x1="1000" x2="' + here.toFixed(1) + '" y1="' + y + '" y2="' + y + '"/>';
-    h += '<text class="atw-lab" x="994" y="' + (y - 12) + '" text-anchor="end">START</text>';
-    h += '<text class="atw-lab" x="6" y="' + (y - 12) + '">FINISH</text>';
-    h += '<circle class="atw-pulse" cx="' + here.toFixed(1) + '" cy="' + y + '" r="5"/>';
-    h += '<circle class="atw-dot" cx="' + here.toFixed(1) + '" cy="' + y + '" r="4.5"/>';
-    return h + '</svg>';
+    if (lapM > 0) t += '<line class="atw-done" x1="1000" x2="' + here.toFixed(1) + '" y1="' + y + '" y2="' + y + '"/>';
+    t += '<line class="atw-home" x1="1000" x2="1000" y1="' + (y - 16) + '" y2="' + (y + 8) + '"/>';
+    t += '<text class="atw-lab atw-lab-w" x="1000" y="' + (y - 21) + '" text-anchor="middle">FRISCO</text>';
+    return '<svg class="atw-map" viewBox="0 0 1000 300" role="img" aria-label="World map centered on where we are, with our route along latitude 33 north">' +
+      '<defs><g id="atw-tile">' + t + '</g></defs>' +
+      '<g transform="translate(' + (500 - here).toFixed(1) + ')"><use href="#atw-tile" x="-1000"/><use href="#atw-tile"/><use href="#atw-tile" x="1000"/></g>' +
+      '<circle class="atw-pulse" cx="500" cy="' + y + '" r="5"/><circle class="atw-dot" cx="500" cy="' + y + '" r="4.5"/></svg>';
   }
 
   // One segment per leg, sized by distance, with the covered part laid over it.

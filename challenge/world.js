@@ -143,7 +143,7 @@
     var d = document.getElementById('f-dist'); if (d && val) { d.value = val; conv(); }
     sc = document.querySelector('.atw-scroll');
     if (sl !== null && S.centered) sc.scrollLeft = sl;
-    else { sc.scrollLeft = A.x(S.d.state.lap_m) / 1000 * sc.scrollWidth - sc.clientWidth / 2; S.centered = true; }
+    else { sc.scrollLeft = (sc.scrollWidth - sc.clientWidth) / 2; S.centered = true; }
   }
   function conv() {
     var d = document.getElementById('f-dist'), el = document.getElementById('f-conv'); if (!d || !el) return;

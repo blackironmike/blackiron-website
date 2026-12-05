@@ -22,7 +22,7 @@
 .atw-key .w{background:repeating-linear-gradient(90deg,var(--steel-line) 0 3px,transparent 3px 6px)}
 .atw-key .d{background:var(--yellow)}
 
-/* The map scrolls sideways on a phone and opens centered on our marker. */
+/* The map is always centered on where we are. On a phone it scrolls sideways and opens in the middle. */
 .atw-scroll{overflow-x:auto;margin:0 calc(var(--pad)*-1);border-top:1px solid var(--steel-line);border-bottom:1px solid var(--steel-line);background:var(--black);-webkit-overflow-scrolling:touch}
 .atw-scroll .atw-map{display:block;min-width:980px;width:100%;height:auto}
 .atw-land{fill:#1c1c1c;stroke:var(--steel-line);stroke-width:.5}
@@ -31,6 +31,8 @@
 .atw-tick{stroke:var(--gray);stroke-width:1}
 .atw-done{stroke:var(--yellow);stroke-width:3.4}
 .atw-lab{fill:var(--gray);font-family:var(--font);font-size:7.5px;font-weight:700;letter-spacing:1.2px}
+.atw-home{stroke:var(--white);stroke-width:1.2}
+.atw-lab-w{fill:var(--white)}
 .atw-dot{fill:var(--yellow);stroke:var(--black);stroke-width:1.5}
 .atw-pulse{fill:none;stroke:var(--yellow);stroke-width:1.5;transform-box:fill-box;transform-origin:center;animation:atw-pulse 2s ease-out infinite}
 @keyframes atw-pulse{from{transform:scale(1);opacity:.9}to{transform:scale(4);opacity:0}}
