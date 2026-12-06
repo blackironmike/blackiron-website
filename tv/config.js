@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-11-29.1",
+  version: "2026-12-06.2",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -52,8 +52,8 @@ window.TV_CONFIG = {
     weeks: [
       { label: "Week 1", phase: "rally", note: "Kickoff • Friends & Family" },
       { label: "Week 2", phase: "rally" },
-      { label: "Week 3", phase: "rally", note: "Toy drop run Sat Dec 12" },
-      { label: "Week 4", phase: "rally", note: "Awards night" },
+      { label: "Week 3", phase: "rally", note: "Toy drop ends Sat Dec 12" },
+      { label: "Week 4", phase: "rally" },
       { label: "Week 5", phase: "rally", note: "Travel • Double active pts" },
       { label: "Week 6", phase: "rally", note: "Last WOD of 2026" },
       { label: "Week 7", phase: "rally" },
@@ -77,22 +77,39 @@ window.TV_CONFIG = {
     },
 
     {
-      // Week 2 missions, from the Rally Point app. Comes down after Sunday.
-      id: "w2-missions", type: "columns", seconds: 12, from: "2026-11-30", until: "2026-12-06", cycle: true,
-      title: "Week 2 ~missions~",
+      // Week 3 missions, from the Rally Point app. Comes down after Sunday.
+      id: "w3-missions", type: "columns", seconds: 12, from: "2026-12-07", until: "2026-12-13", cycle: true,
+      title: "Week 3 ~missions~",
       columns: [
-        { heading: "Meet your people", items: ["Learn two names", "Train with two teammates", "A photo with your coach"] },
-        { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "10,000 steps in a day", "Drop off a toy, 10 points"] },
-        { heading: "Look ahead", items: ["A photo at Suite 110", "One line for January", "The in-class challenge"] }
+        { heading: "Weekly challenge", items: ["Wear a festive fit to class", "Holiday socks or a shirt", "Snap a photo for 3 points"] },
+        { heading: "Social challenge", items: ["Photo with your gym bestie", "Post it on Instagram", "Tag us for 3 points"] },
+        { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "10,000 steps in a day", "All four: Clean Sweep, +5"] }
       ],
       note: "Log every mission in the app: blackironathletics.com/challenge"
+    },
+
+    {
+      // Toys for Tots. Saturday is the last day; the toys leave after the 9:30 class.
+      id: "toy-drop", type: "spotlight", seconds: 10, until: "2026-12-12", cycleLabel: false, skull: "off",
+      chip: "Toys for Tots",
+      starts: { date: "2026-12-12", time: "09:30" },
+      countLabel: "Until the last class to drop off",
+      title: ["Last call.", "*Toy drop.*"],
+      dateLine: "Ends Saturday • December 12",
+      sub: "Every toy is 10 points for your team.",
+      cards: [
+        { title: "Bring a toy",  text: "The box is at the front desk." },
+        { title: "Log it",       text: "One photo in the app. Up to 10 toys." },
+        { title: "Saturday",     text: "Last day. Toys leave after class." }
+      ],
+      footer: "cycle"
     },
 
     {
       id: "timeline", type: "timeline", seconds: 10, cycle: true,
       eyebrow: "The road to January",
       headline: "8 Weeks",
-      phases: "Kickoff • Toy Drop • Awards Night • Travel • New Year • Finale",
+      phases: "Kickoff • Toy Drop • Travel • New Year • Finale",
       note: ["Every class earns points for your team.",
              "Champions crowned January 17."]
     },

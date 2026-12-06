@@ -27,6 +27,9 @@
   function me() { return S.d.me; }
   function myTeam() { var m = S.d.membership; return m ? S.d.teams.filter(function (t) { return t.id === m.team_id; })[0] : null; }
   function cat(key) { return S.d.categories.filter(function (c) { return c.key === key; })[0]; }
+  // One-week missions that are switched off once their week ends. They leave the
+  // category list, so a member's log needs their names from here.
+  var RETIRED = { names: 'Learn two names', team_class: 'Train with your team', new_door: 'Photo at the new gym', january: 'One line for January' };
   function weekChip() {
     var n = S.d.weeks.length;
     return '<span class="ch-chip">Week ' + Math.max(1, S.d.week_no) + ' of ' + n + '</span>';
@@ -621,7 +624,7 @@
     if (d.phase !== 'pre') h += pointsCards();
     {
       h += '<section class="card"><h2 class="ch-h2">Your log</h2>' + (d.entries.length ? '<div class="list">' + d.entries.map(function (e) {
-        var c = cat(e.category_key) || { label: e.category_key };
+        var c = cat(e.category_key) || { label: RETIRED[e.category_key] || 'Mission' };
         var st = e.status === 'approved' ? '' : e.status === 'pending' ? 'Coach reviewing' : 'Not counted';
         return '<div class="item"><span class="grow"><span class="item-t">' + esc(c.label) + (e.quantity > 1 ? ' · ' + e.quantity + (e.category_key === 'toy' ? ' toys' : '') : '') + '</span><br><span class="item-s">' + esc(B.fmtDay(e.activity_date, { month: 'short', day: 'numeric' })) +
           (st ? ' · ' + st : '') + (e.team_only ? ' · Team only' : '') + '</span></span><span class="val">' + (e.status === 'declined' ? '0' : '+' + e.points + (e.team_only ? ' team' : '')) + '</span></div>';
