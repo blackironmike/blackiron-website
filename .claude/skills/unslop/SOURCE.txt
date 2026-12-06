@@ -1,0 +1,2 @@
+Source: https://github.com/heydamir/unslop (commit 8091f22), by Damir Sokolovsky, CC-BY-4.0.
+Copied in unchanged on 2026-12-06. To update, copy skills/unslop from that repo over this folder.

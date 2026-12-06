@@ -517,6 +517,14 @@ If Michael references one of these and you don't have access to it, ask him to p
 
 ---
 
+### The unslop skill
+
+`.claude/skills/unslop` is a third-party design skill (Damir Sokolovsky, CC-BY-4.0, copied in 2026-12-06). Use it with `/unslop` to find and fix AI-looking UI: uneven spacing, stray colors, emoji labels, shouty copy.
+
+**This handbook wins wherever the two disagree.** The skill prefers sentence case, weights 400 to 500 and a palette it derives itself. Black Iron is Montserrat Black headlines, uppercase eyebrows, the locked six-color palette and the outline type device. Run the skill in its polish mode: take its spacing, alignment, icon and copy findings, and ignore anything that would change the palette, the typeface, the headline weight or the brand voice. Its snapshot and story scripts need Playwright and ffmpeg and are not part of the site build.
+
+---
+
 ## Section 10: One Last Thing
 
 You're not just keeping the lights on. You're helping build a brand that's been carefully strategized over months, and that's about to enter its most important year — a new building, a new chapter, a new lobby that will define how every member's first 30 seconds feel for the next decade.
