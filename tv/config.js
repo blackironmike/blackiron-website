@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-12-06.1",
+  version: "2026-12-06.2",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -53,7 +53,7 @@ window.TV_CONFIG = {
       { label: "Week 1", phase: "rally", note: "Kickoff • Friends & Family" },
       { label: "Week 2", phase: "rally" },
       { label: "Week 3", phase: "rally", note: "Toy drop ends Sat Dec 12" },
-      { label: "Week 4", phase: "rally", note: "Awards night" },
+      { label: "Week 4", phase: "rally" },
       { label: "Week 5", phase: "rally", note: "Travel • Double active pts" },
       { label: "Week 6", phase: "rally", note: "Last WOD of 2026" },
       { label: "Week 7", phase: "rally" },
@@ -109,7 +109,7 @@ window.TV_CONFIG = {
       id: "timeline", type: "timeline", seconds: 10, cycle: true,
       eyebrow: "The road to January",
       headline: "8 Weeks",
-      phases: "Kickoff • Toy Drop • Awards Night • Travel • New Year • Finale",
+      phases: "Kickoff • Toy Drop • Travel • New Year • Finale",
       note: ["Every class earns points for your team.",
              "Champions crowned January 17."]
     },
