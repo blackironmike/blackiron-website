@@ -239,6 +239,23 @@
       }).join('') + '</div>';
   }
 
+  // Head Start: personal training packs at $100 a session instead of $120,
+  // December 7 through December 31, 2026. The card sits near the top of the
+  // Missions tab and comes off on its own after the 31st.
+  var HEAD_START = { from: '2026-12-07', to: '2026-12-31' };
+  var GIFT_BOW = '<svg class="gbow" viewBox="0 0 240 170" aria-hidden="true"><polygon points="112,66 56,152 82,143 92,168 132,82" fill="#D21F25"/><polygon points="128,66 184,152 158,143 148,168 108,82" fill="#D21F25"/><path d="M120,62 C98,8 20,-6 12,44 C6,96 88,94 120,62 Z" fill="#F0282E"/><path d="M120,62 C142,8 220,-6 228,44 C234,96 152,94 120,62 Z" fill="#F0282E"/><path d="M108,60 C92,32 44,22 38,48 C36,72 84,74 108,60 Z" fill="#B4141A"/><path d="M132,60 C148,32 196,22 202,48 C204,72 156,74 132,60 Z" fill="#B4141A"/><rect x="100" y="42" width="40" height="42" rx="9" fill="#F0282E"/></svg>';
+  function headStartCard() {
+    var t = S.d.today;
+    if (!t || t < HEAD_START.from || t > HEAD_START.to) return '';
+    var n = B.daysBetween(t, HEAD_START.to);
+    var left = n === 0 ? 'Ends today' : n === 1 ? 'Ends tomorrow' : n + ' days left';
+    return '<section class="card card-gift">' + GIFT_BOW + '<span class="kicker">Head Start · ' + left + '</span>' +
+      '<h2 class="ch-h2">Save up to <b>$240</b> on personal training</h2>' +
+      '<p class="fine">$100 a session, not $120. Packs of 3, 6, or 12, for you or as a gift card. Personal training sessions count toward your points.</p>' +
+      '<a class="btn btn-ghost w100" href="mailto:mike@blackironathletics.com?subject=Head%20Start">Email Coach Mike</a>' +
+      '<a class="linkbtn" href="sms:+19727857036">Or text 972-785-7036</a></section>';
+  }
+
   function pointsStrip() {
     var r = B.rankFor(S.d.ranks, S.d.points);
     var pct = r.next ? Math.round((S.d.points - r.cur.min) / Math.max(1, r.next.min - r.cur.min) * 100) : 100;
@@ -495,6 +512,7 @@
         '<button class="btn btn-ghost" data-act="invite">Invite a friend</button>' +
         '<button class="btn btn-ghost" data-act="frame">Make my post</button></div>';
     }
+    h += headStartCard();
     if (d.phase === 'live') h += weekCard() + streakCard();
     h += wodCard();
     if (d.phase === 'pre') {

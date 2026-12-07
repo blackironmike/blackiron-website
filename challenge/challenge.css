@@ -274,3 +274,13 @@ h2 + .wod{margin-top:-2px}
 .hs-shot{display:block;width:100%;max-width:340px;height:auto;margin:10px 0 2px;border:1px solid var(--steel-line)}
 .howto li>span{flex:1;min-width:0}
 .howto li b{color:var(--white)}
+
+/* Head Start gift card, December 2026. A red ribbon across the top of the card
+   with a bow on it, matching the campaign's emails, posts and TV panel. The
+   red is this card's only, approved by Michael for the gift campaign. */
+.card-gift{position:relative;overflow:hidden;border-color:#F0282E;padding-top:32px}
+.card-gift::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:#F0282E}
+.card-gift .gbow{position:absolute;right:12px;top:-12px;width:88px;height:62px}
+.card-gift .kicker,.card-gift .ch-h2{padding-right:96px}
+.card-gift .ch-h2 b{color:#F0282E;font-weight:900}
+.card-gift a.linkbtn{align-self:flex-start;display:inline-flex;align-items:center;padding:0}
