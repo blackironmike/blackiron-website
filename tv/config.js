@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-12-06.2",
+  version: "2026-12-07.1",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -74,6 +74,25 @@ window.TV_CONFIG = {
     {
       id: "title", type: "title", seconds: 8, cycle: true, skull: "off",
       photo: { src: "/images/tv/photo-title.jpg", position: "62% 30%" }
+    },
+
+    {
+      // Head Start: personal training packs at $100 a session instead of
+      // $120. Runs through Thursday, December 31, then comes down on its own.
+      id: "head-start", type: "spotlight", seconds: 12, from: "2026-12-07", until: "2026-12-31",
+      cycleLabel: false, skull: "off",
+      chip: "Head Start",
+      starts: { date: "2026-12-31" },
+      countLabel: "Until Head Start ends",
+      title: ["Personal training.", "*$100 a session.*"],
+      dateLine: "Normally $120 • Save $20 every session",
+      sub: "For you, or as a gift card. Ask Coach Mike.",
+      cards: [
+        { title: "3 sessions",  text: "$300. You save $60." },
+        { title: "6 sessions",  text: "$600. You save $120." },
+        { title: "12 sessions", text: "$1,200. You save $240." }
+      ],
+      footer: "brand"
     },
 
     {
