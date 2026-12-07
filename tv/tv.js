@@ -212,7 +212,8 @@
     title: [], timeline: [], columns: ['title', 'columns'], benchmark: ['name', 'movements', 'day'],
     explainer: ['title', 'points'], event: ['title', 'starts'], spotlight: ['title'],
     statement: ['lines'], fuelpath: ['title', 'points'], programs: ['title', 'cards'], qr: ['title', 'qr'],
-    offer: ['title', 'columns'], schedule: ['title', 'rows'], embed: ['src'], hours: ['title', 'days']
+    offer: ['title', 'columns'], schedule: ['title', 'rows'], embed: ['src'], hours: ['title', 'days'],
+    gift: ['title', 'save']
   };
   var DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
   function validate() {
@@ -644,6 +645,39 @@
     }
     h += '<div class="foot"><div class="chips"' + attr('fade', 1600) + '>' + chipsLine(F.chips || []) + '</div></div>';
     if (p.footer !== 'chips') h += '<div class="footR"' + attr('fade', 1700) + '>' + md(plain(p.footer === 'brand' ? F.brand : F.cycle)) + '</div>';
+    return h;
+  };
+
+  // A wrapped present: red ribbons across the whole screen, tied in a bow,
+  // with the saving as the biggest thing on it. Built for the Head Start
+  // offer; reusable for any gift-card promotion. `ends` ("YYYY-MM-DD")
+  // adds a days-left counter beside the bow.
+  var BOW = '<svg viewBox="0 0 240 170" aria-hidden="true">' +
+    '<polygon points="112,66 56,152 82,143 92,168 132,82" fill="#D21F25"/><polygon points="128,66 184,152 158,143 148,168 108,82" fill="#D21F25"/>' +
+    '<path d="M120,62 C98,8 20,-6 12,44 C6,96 88,94 120,62 Z" fill="#F0282E"/><path d="M120,62 C142,8 220,-6 228,44 C234,96 152,94 120,62 Z" fill="#F0282E"/>' +
+    '<path d="M108,60 C92,32 44,22 38,48 C36,72 84,74 108,60 Z" fill="#B4141A"/><path d="M132,60 C148,32 196,22 202,48 C204,72 156,74 132,60 Z" fill="#B4141A"/>' +
+    '<rect x="100" y="42" width="40" height="42" rx="9" fill="#F0282E"/>' +
+    '<path d="M108,46 C112,58 112,68 108,80" stroke="#B4141A" stroke-width="3" fill="none"/><path d="M132,46 C128,58 128,68 132,80" stroke="#B4141A" stroke-width="3" fill="none"/></svg>';
+  RENDER.gift = function (p) {
+    var h = '', F = C.footers || {}, x, y;
+    h += '<div class="gf-paper">';
+    for (y = 0; y < 7; y++) for (x = 0; x < 8; x++) {
+      h += '<img src="' + ANVIL + '" alt="" style="left:' + (x * 260 + (y % 2 ? 130 : 0) - 40) + 'px;top:' + (y * 170 - 30) + 'px">';
+    }
+    h += '</div>';
+    h += '<div class="gf-rv"' + attr('drop', 150) + '></div><div class="gf-rh"' + attr('wipe', 350) + '></div>';
+    h += '<div class="gf-bow"' + attr('stamp', 950) + '>' + BOW + '</div>';
+    h += '<div class="lock"' + attr('fade', 100) + '>Black Iron<div class="a">Athletics</div></div>';
+    h += '<div class="h"><h1 class="disp">' + heading(p.title, 300, 170) + '</h1></div>';
+    h += '<div class="gf-save"' + attr('rise', 1150) + '>' + esc(p.save).replace(/(\$[\d,]+)/, '<b>$1</b>') + '</div>';
+    if (p.sub) h += '<div class="gf-sub"' + attr('rise', 1320) + '>' + md(p.sub) + '</div>';
+    if (p.cta) h += '<div class="gf-cta"' + attr('wipe', 1500) + '>' + md(p.cta) + '</div>';
+    if (p.ends && DATE_RE.test(p.ends)) {
+      var n = parseDate(p.ends) - today();
+      if (n >= 0) h += '<div class="gf-left"' + attr('pop', 1750) + '>' +
+        (n === 0 ? '<b class="wd">Today</b><span>Last day</span>' : '<b>' + n + '</b><span>' + (n === 1 ? 'Day left' : 'Days left') + '</span>') + '</div>';
+    }
+    h += '<div class="foot"><div class="chips"' + attr('fade', 1800) + '>' + chipsLine(F.chips || []) + '</div></div>';
     return h;
   };
 

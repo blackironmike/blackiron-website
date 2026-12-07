@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-12-07.1",
+  version: "2026-12-07.2",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -77,22 +77,16 @@ window.TV_CONFIG = {
     },
 
     {
-      // Head Start: personal training packs at $100 a session instead of
-      // $120. Runs through Thursday, December 31, then comes down on its own.
-      id: "head-start", type: "spotlight", seconds: 12, from: "2026-12-07", until: "2026-12-31",
-      cycleLabel: false, skull: "off",
-      chip: "Head Start",
-      starts: { date: "2026-12-31" },
-      countLabel: "Until Head Start ends",
-      title: ["Personal training.", "*$100 a session.*"],
-      dateLine: "Normally $120 • Save $20 every session",
-      sub: "For you, or as a gift card. Ask Coach Mike.",
-      cards: [
-        { title: "3 sessions",  text: "$300. You save $60." },
-        { title: "6 sessions",  text: "$600. You save $120." },
-        { title: "12 sessions", text: "$1,200. You save $240." }
-      ],
-      footer: "brand"
+      // Head Start: personal training at $100 a session instead of $120,
+      // through Thursday, December 31. The wrapped-present panel. It plays
+      // twice per loop (again as "head-start-2" further down) and comes
+      // down on its own after the 31st.
+      id: "head-start", type: "gift", seconds: 14, from: "2026-12-07", until: "2026-12-31", skull: "off",
+      title: ["The gift that", "gets ~used.~"],
+      save: "Save up to $240",
+      sub: "Personal training • $100 a session, not $120 • Packs of 3, 6, or 12",
+      cta: "For you or as a gift card. Ask Coach Mike.",
+      ends: "2026-12-31"
     },
 
     {
@@ -165,6 +159,16 @@ window.TV_CONFIG = {
       // refreshes itself, so this panel is always current.
       id: "leaderboard", type: "embed", seconds: 28, cycle: true, skull: "off",
       src: "/challenge/tv", label: "Rally Point leaderboard"
+    },
+
+    {
+      // Head Start, second play in the loop. Keep it the same as "head-start".
+      id: "head-start-2", type: "gift", seconds: 14, from: "2026-12-07", until: "2026-12-31", skull: "off",
+      title: ["Get a", "head ~start.~"],
+      save: "Save up to $240",
+      sub: "Personal training • $100 a session, not $120 • Packs of 3, 6, or 12",
+      cta: "For you or as a gift card. Ask Coach Mike.",
+      ends: "2026-12-31"
     },
 
     {

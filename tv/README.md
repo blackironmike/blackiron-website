@@ -100,6 +100,7 @@ Text shortcuts work in any text field: `*word*` turns it Forge yellow, `~word~` 
 | `schedule` | The new evening class times, as a week grid | `eyebrow`, `title`, `lead`, `days` (defaults to Mon to Fri), `rows: [{time, on, tag}]`, `note`. `on` lists the days a time runs, as a list like `["Mon", "Wed"]` (leave it out for every day). Three rows fit; put more on a second panel. `tag` puts a chip like "New" beside the time. Today's column lights up on its own. |
 | `embed` | The live Rally Point leaderboard | `src` (a path on this site, like `"/challenge/tv"`), `label`. The page fills the screen and keeps itself current; the TV clock steps aside while it is up. Give it enough `seconds` to cycle its own views (28 shows teams and individuals). |
 | `hours` | Holiday hours, one card per day | `eyebrow`, `title`, `lead`, `days: [{date, times, big, closed, note}]`, `note`. `date` is "YYYY-MM-DD": today's card lights up and past days dim on their own. `times` lists class times; `big` puts one big word instead (like `"Open gym"`); `closed: true` shows CLOSED. Five cards fit. |
+| `gift` | A gift-card promotion drawn as a wrapped present, with red ribbons and a bow (Head Start) | `title` (two short lines), `save` (the dollar figure turns red, e.g. `"Save up to $240"`), `sub`, `cta`, `ends` ("YYYY-MM-DD": adds a days-left counter). The reds belong to this panel only. |
 
 A brand new kind of layout is one new function in `tv.js` (`RENDER.yourtype`), registered by name. Nothing else changes.
 
