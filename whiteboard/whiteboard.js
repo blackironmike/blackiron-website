@@ -228,7 +228,11 @@
     if (s.type === 'down' || s.type === 'amrap') s.total = Math.round((c.min || 10) * 60);
     if (s.type === 'up') s.cap = c.cap ? Math.round(c.cap * 60) : 0;
     if (s.type === 'emom') { s.every = c.every || 60; s.rounds = c.rounds || 10; }
-    if (s.type === 'tabata') { s.work = c.work || 20; s.rest = c.rest || 10; s.rounds = c.rounds || 8; }
+    if (s.type === 'tabata') {
+      s.work = c.work || 20; s.rest = c.rest || 10; s.rounds = c.rounds || 8;
+      // Back-to-back interval blocks (Tabata A, rest a minute, Tabata B).
+      s.sets = Math.max(1, c.sets || 1); s.setRest = s.sets > 1 ? (c.setRest || 60) : 0;
+    }
     return s;
   }
   // A section's clock: its own preset plus the prep time in front of it.
@@ -244,8 +248,11 @@
     if (s.type === 'down' || s.type === 'amrap') return s.total;
     if (s.type === 'up') return s.cap || 0;
     if (s.type === 'emom') return s.every * s.rounds;
-    if (s.type === 'tabata') return s.rounds * (s.work + s.rest) - s.rest;
+    if (s.type === 'tabata') return tabSet(s) * (s.sets || 1) + (s.setRest || 0) * ((s.sets || 1) - 1);
     return 0;
+  }
+  // One block of intervals: the last rest is dropped, the work is done.
+  function tabSet(s) { return s.rounds * (s.work + s.rest) - s.rest;
   }
   function fmtSecs(sec) {
     sec = Math.max(0, Math.floor(sec));
@@ -259,7 +266,7 @@
     if (s.type === 'amrap') return 'AMRAP ' + fmtSecs(s.total);
     if (s.type === 'up') return s.cap ? 'For time, cap ' + fmtSecs(s.cap) : 'Count up';
     if (s.type === 'emom') return 'Every ' + fmtSecs(s.every) + ' × ' + s.rounds;
-    if (s.type === 'tabata') return iv(s.work) + ' on / ' + iv(s.rest) + ' off × ' + s.rounds;
+    if (s.type === 'tabata') return iv(s.work) + ' on / ' + iv(s.rest) + ' off × ' + s.rounds + (s.sets > 1 ? ' · ' + s.sets + ' sets, ' + iv(s.setRest) + ' between' : '');
     return '';
   }
 
@@ -318,10 +325,17 @@
       r.big = fmtSecs(Math.ceil(inR)); r.sub = 'Round ' + round + ' of ' + s.rounds; r.left = inR;
     }
     if (s.type === 'tabata') {
-      var cyc = s.work + s.rest, rd = Math.min(s.rounds, Math.floor(e / cyc) + 1), inC = e % cyc, work = inC < s.work;
-      if (r.done) { work = false; inC = cyc; }
-      var lft = work ? s.work - inC : cyc - inC;
-      r.big = fmtSecs(Math.ceil(lft)); r.sub = (work ? 'Work' : 'Rest') + ' · Round ' + rd + ' of ' + s.rounds; r.phase = work ? 'work' : 'rest'; r.left = lft;
+      var sets = s.sets || 1, setLen = tabSet(s), block = setLen + (s.setRest || 0);
+      var si = Math.min(sets - 1, Math.floor(e / block)), eS = e - si * block, tag = sets > 1 ? ' · Set ' + (si + 1) + ' of ' + sets : '';
+      if (eS >= setLen && !r.done) {
+        // Between sets: one long rest, counted down like any other.
+        r.big = fmtSecs(Math.ceil(block - eS)); r.sub = 'Rest · Set ' + (si + 2) + ' of ' + sets + ' is next'; r.phase = 'rest'; r.left = block - eS;
+      } else {
+        var cyc = s.work + s.rest, rd = Math.min(s.rounds, Math.floor(eS / cyc) + 1), inC = eS % cyc, work = inC < s.work;
+        if (r.done) { work = false; inC = cyc; }
+        var lft = work ? s.work - inC : cyc - inC;
+        r.big = fmtSecs(Math.ceil(lft)); r.sub = (work ? 'Work' : 'Rest') + ' · Round ' + rd + ' of ' + s.rounds + tag; r.phase = work ? 'work' : 'rest'; r.left = lft;
+      }
     }
     if (r.done) { r.sub = s.type === 'up' && s.cap ? 'Time cap' : 'Time'; r.phase = 'done'; }
     return r;

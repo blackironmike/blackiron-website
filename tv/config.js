@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-12-07.2",
+  version: "2026-12-13.1",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -53,7 +53,7 @@ window.TV_CONFIG = {
       { label: "Week 1", phase: "rally", note: "Kickoff • Friends & Family" },
       { label: "Week 2", phase: "rally" },
       { label: "Week 3", phase: "rally", note: "Toy drop ends Sat Dec 12" },
-      { label: "Week 4", phase: "rally" },
+      { label: "Week 4", phase: "rally", note: "Mystery workout Sat Dec 19" },
       { label: "Week 5", phase: "rally", note: "Travel • Double active pts" },
       { label: "Week 6", phase: "rally", note: "Last WOD of 2026" },
       { label: "Week 7", phase: "rally" },
@@ -90,32 +90,30 @@ window.TV_CONFIG = {
     },
 
     {
-      // Week 3 missions, from the Rally Point app. Comes down after Sunday.
-      id: "w3-missions", type: "columns", seconds: 12, from: "2026-12-07", until: "2026-12-13", cycle: true,
-      title: "Week 3 ~missions~",
+      // Week 4 missions, from the Rally Point app. Comes down after Sunday.
+      id: "w4-missions", type: "columns", seconds: 12, from: "2026-12-14", until: "2026-12-20", cycle: true,
+      title: "Week 4 ~missions~",
       columns: [
-        { heading: "Weekly challenge", items: ["Wear a festive fit to class", "Holiday socks or a shirt", "Snap a photo for 3 points"] },
-        { heading: "Social challenge", items: ["Photo with your gym bestie", "Post it on Instagram", "Tag us for 3 points"] },
-        { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "10,000 steps in a day", "All four: Clean Sweep, +5"] }
+        { heading: "Weekly challenge", items: ["Saturday’s mystery workout", "9:30 AM, Coach Lawrence", "Show up for 3 points"] },
+        { heading: "Social challenge", items: ["Who inspires you most?", "Get a photo with them", "Post it for 3 points"] },
+        { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "10,000 steps in a day", "Stretch 5 min after class", "Take a new class time"] }
       ],
-      note: "Log every mission in the app: blackironathletics.com/challenge"
+      note: "Finish all six for the Clean Sweep, +5. Log them at blackironathletics.com/challenge"
     },
 
     {
-      // Toys for Tots. Saturday is the last day; the toys leave after the 9:30 class.
-      id: "toy-drop", type: "spotlight", seconds: 10, until: "2026-12-12", cycleLabel: false, skull: "off",
-      chip: "Toys for Tots",
-      starts: { date: "2026-12-12", time: "09:30" },
-      countLabel: "Until the last class to drop off",
-      title: ["Last call.", "*Toy drop.*"],
-      dateLine: "Ends Saturday • December 12",
-      sub: "Every toy is 10 points for your team.",
-      cards: [
-        { title: "Bring a toy",  text: "The box is at the front desk." },
-        { title: "Log it",       text: "One photo in the app. Up to 10 toys." },
-        { title: "Saturday",     text: "Last day. Toys leave after class." }
+      // Saturday's mystery workout, as a late-night lawyer ad. Comes down after Saturday.
+      id: "mystery", type: "explainer", seconds: 14, from: "2026-12-14", until: "2026-12-19", skull: "off",
+      eyebrow: "Paid for by the firm of Ford and Ford",
+      title: ["Mystery", "~workout.~"],
+      lead: "Presented by Coach Lawrence, AKA *the Law Dawg*. Saturday at 9:30 AM.",
+      points: [
+        { title: "Sick and tired of being sick and tired?", text: "Call 1-800-LAW-DAWG. He will get you stronger than ever." },
+        { title: "The workout is sealed", text: "No leaks. No hints. No plea deals. You find out at 9:30." },
+        { title: "He doesn’t get paid unless you sweat", text: "Operators are standing by. They are also doing burpees." }
       ],
-      footer: "cycle"
+      close: "Not a real law firm. Not a real phone number. A real workout.",
+      photo: { src: "/images/team/coach-lawrence.webp", position: "50% 20%" }
     },
 
     {
@@ -136,7 +134,7 @@ window.TV_CONFIG = {
       cards: [
         { title: "Show up",          text: "2 points a class. It counts from your check-in." },
         { title: "Bring a guest",    text: "5 points. Your invite link gets them set up." },
-        { title: "Drop off a toy",   text: "10 points. Toys for Tots, at the front desk." }
+        { title: "Stay active",      text: "2 points a day, anywhere. Snap a photo." }
       ],
       footer: "cycle",
       skull: "off"
