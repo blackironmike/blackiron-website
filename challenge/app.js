@@ -29,7 +29,7 @@
   function cat(key) { return S.d.categories.filter(function (c) { return c.key === key; })[0]; }
   // One-week missions that are switched off once their week ends. They leave the
   // category list, so a member's log needs their names from here.
-  var RETIRED = { names: 'Learn two names', team_class: 'Train with your team', new_door: 'Photo at the new gym', january: 'One line for January' };
+  var RETIRED = { names: 'Learn two names', team_class: 'Train with your team', new_door: 'Photo at the new gym', january: 'One line for January', toy: 'Toy drop' };
   function weekChip() {
     var n = S.d.weeks.length;
     return '<span class="ch-chip">Week ' + Math.max(1, S.d.week_no) + ' of ' + n + '</span>';
@@ -159,7 +159,7 @@
         'It also carries us into the new gym in January, together.'] },
       { k: 'The short version', t: ['How it', 'works'], p: [
         n + ' teams, one per coach. Members land on a team when they sign up.',
-        'They earn points for coming to class, bringing a guest, dropping off a toy, staying active on the road and the weekly challenges.',
+        'They earn points for coming to class, bringing a guest, ' + (cat('toy') ? 'dropping off a toy, ' : '') + 'staying active on the road and the weekly challenges.',
         'Class check-ins count on their own from Wodify. Members log everything else themselves in the app.',
         (d.phase === 'pre' ? 'Sign-ups are open now. Scoring starts ' : 'Sign-ups are open. Scoring started ') + B.fmtDay(ch.scoring_starts_on) + ' and runs through ' + B.fmtDay(ch.ends_on) + '.'] },
       { k: 'Your part', t: ['What we need', 'from you'], p: [
@@ -188,7 +188,7 @@
         'It also carries us into the new gym in January, together.'] },
       { k: 'The short version', t: ['How you', 'earn points'], p: [
         'Come to class. Sign in like you always do and it counts on its own: ' + pt('class', 2) + ' points a class, ' + pt('open_gym', 1) + ' for Open Gym, plus ' + pt('mission_bonus', 3) + ' more when you show up three times in a week. Classes and Open Gym both count.',
-        'Everything else, you log with the yellow Log points button: ' + ((cat('guest') || {}).logged_by === 'member' ? 'bring a guest (' + pt('guest', 5) + '), ' : '') + 'drop off a toy (' + pt('toy', 10) + '), train at home or on the road (' + pt('active', 2) + '), and take on the weekly challenges.',
+        'Everything else, you log with the yellow Log points button: ' + ((cat('guest') || {}).logged_by === 'member' ? 'bring a guest (' + pt('guest', 5) + '), ' : '') + (cat('toy') ? 'drop off a toy (' + pt('toy', 10) + '), ' : '') + 'train at home or on the road (' + pt('active', 2) + '), and take on the weekly challenges.',
         'Every point counts for you and for your team. Prizes along the way.',
         'One more thing. Put Rally Point on your home screen so it’s one tap away. The first screen shows you how.'] }
     ];
@@ -309,7 +309,7 @@
       }).join('') + '</div></section>';
   }
   // Where the points came from, and week by week. Lives on the Me tab above the log.
-  var PT_GROUPS = [['Classes and Open Gym', ['class', 'open_gym']], ['Active anywhere', ['active']], ['Missions and bonuses', ['mission_bonus', 'clean_sweep', 'in_class', 'social', 'flash', 'names', 'team_class', 'steps', 'new_door', 'january']],
+  var PT_GROUPS = [['Classes and Open Gym', ['class', 'open_gym']], ['Active anywhere', ['active']], ['Missions and bonuses', ['mission_bonus', 'clean_sweep', 'in_class', 'social', 'flash', 'names', 'team_class', 'steps', 'new_door', 'january', 'mobility', 'new_time']],
     ['Guests', ['guest']], ['Toy drop', ['toy']], ['Sign-up and profile', ['original', 'profile']]];
   function pointsCards() {
     var st = stats(), d = S.d, used = {}, rows = PT_GROUPS.map(function (g) {

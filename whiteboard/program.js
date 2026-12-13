@@ -11,6 +11,7 @@
      { type: "emom",  every: 150, rounds: 6 }    every 2:30 for 6 rounds
      { type: "amrap", min: 10 }                  count down, labelled AMRAP
      { type: "tabata", work: 20, rest: 10, rounds: 8 }   work/rest intervals
+     { type: "tabata", ..., sets: 2, setRest: 60 }       two blocks back to back, a minute between
 
    Every class is one hour. Time the sections don't use becomes prep time at
    the start of each section after the warm-up (it runs on that section's
@@ -50,106 +51,96 @@ window.COACH_PROGRAM = {
   cycle: "Rally Point",
 
   days: {
-    "2026-12-07": {
-      week: "W3",
+    "2026-12-14": {
+      week: "W4",
       sections: [
         { name: "Warm up", min: 10, clock: { type: "down", min: 10 },
           blocks: [ { head: "5 minutes on any machine", items: ["Row, Bike, Ski or Tread"] },
-                    { head: "Then 5 minutes of", items: ["10 Alt World's Greatest Stretch", "5 Burpees into a Squat", "10 Air Squats", "10 Alt Reverse Lunges with a Reach"] } ] },
+                    { head: "Then 5 minutes of", items: ["10 Plate GTO", "5 Burpees into a Squat", "20 Mountain Climbers", "10 Squats"] } ] },
         { name: "Strength", min: 30, clock: { type: "down", min: 30 },
-          transition: ["Load your bar in the rack", "Find your front rack", "Coach briefs the lift"],
-          blocks: [ { head: "Front Squat", items: ["A) 3 sets of 7 reps", "B) 3 sets of 5 reps", "C) 3 sets of 3 reps"] } ],
-          notes: "Rest *30 seconds* between sets and *3 minutes* between blocks (A/B/C)." },
-        { name: "Conditioning", min: 9, clock: { type: "amrap", min: 9 },
-          transition: ["Water break", "Grab your DBs"],
-          blocks: [ { head: "AMRAP in 9 minutes, 3-6-9…", items: ["DB Front Squats @ 40/20", "Burpees over the DB"] } ],
-          levels: [["1", "Air Squats and Burpees"], ["2", "As written"], ["3", "DBs @ 50/30"]] }
-      ]
-    },
-
-    "2026-12-08": {
-      week: "W3",
-      sections: [
-        { name: "Warm up", min: 8, clock: { type: "down", min: 8 },
-          blocks: [ { head: "For effort", items: ["8/6 Calorie Row", "10 Push-up to Pike", "10 no push-up Burpees", "20 second Dead Hang"] } ] },
-        { name: "Strength", min: 20, clock: { type: "emom", every: 240, rounds: 5 },
-          transition: ["Grab a KB pair", "Find a pull-up spot and a dip station", "Coach briefs the Z press"],
-          blocks: [ { head: "Every 4 minutes for 5 rounds", items: ["10 to 12 Alt KB Z Press", "5 to 8 Strict Chin-ups", "8 to 10 Dips"] } ],
-          levels: [["1", "Banded Chin-ups or Ring Rows, Bench Dips"], ["2", "As written"], ["3", "Weighted Chin-ups, Ring Dips"]] },
-        { name: "Conditioning", min: 16, clock: { type: "amrap", min: 16 },
-          transition: ["Water break", "Find your partner", "Claim a machine and grab a DB"],
-          blocks: [ { head: "In teams of 2, AMRAP in 16 minutes", items: ["16/12 Calories (any machine)", "8 DB Hang Clean and Press @ 40/20 (4/4)", "8 Sit-ups"] } ],
-          notes: "*You go, I go.* One partner completes a full round while the other rests.",
-          levels: [["1", "Lighter DB"], ["2", "As written"], ["3", "KB Clean and Press @ 53/35"]] }
-      ]
-    },
-
-    "2026-12-09": {
-      week: "W3",
-      sections: [
-        { name: "Warm up", min: 8, clock: { type: "down", min: 8 },
-          blocks: [ { head: "8 minutes of", items: ["8 Alt Plank Toe Touch", "16 Mountain Climbers", "8 Alt Reverse Lunges", "30 second Jump Rope"] } ] },
-        { name: "Strength", min: 16, clock: { type: "up", cap: 16 },
-          transition: ["Grab your DBs", "Find 40 feet of floor", "Coach briefs the Jefferson curl"],
-          blocks: [ { head: "4 to 5 rounds", items: ["8 DB Jefferson Curls", "12 Alt DB Pull Throughs", "40' DB Walking Lunges"] } ],
-          levels: [["1", "Bodyweight on the Walking Lunges"], ["2", "As written"]] },
-        { name: "Conditioning", min: 24, clock: { type: "emom", every: 60, rounds: 24 },
-          transition: ["Water break", "Grab a rope, your DBs and a KB", "Find your shuttle lane"],
-          blocks: [ { head: "EMOM for 24 minutes", items: ["1: Max reps Double Unders", "2: Max reps DB Floor Press @ 40/20", "3: 100m Shuttle Run", "4: Max reps Russian KB Swings @ 53/35"] } ],
-          levels: [["1", "Singles, lighter weights, .25km Bike"], ["2", "As written"], ["3", "DBs @ 50/30 and KB @ 70/53"]] }
-      ]
-    },
-
-    "2026-12-10": {
-      week: "W3",
-      sections: [
-        { name: "Warm up", min: 4, clock: { type: "tabata", work: 20, rest: 10, rounds: 8 },
-          blocks: [ { head: "Tabata: 20 on, 10 off x 8 rounds", items: ["L-Sit Hold"] } ],
-          notes: "All from the rig.",
-          levels: [["1", "Rig Hang"], ["2", "Knee Tuck Hang"], ["3", "As written"]] },
-        { name: "Strength", min: 30, clock: { type: "down", min: 30 },
-          transition: ["Set a bar in the rack for rows", "Grab your DBs", "Coach briefs the three pieces"],
-          blocks: [ { head: "3 rounds of", items: ["8 to 12 Barbell Inverted Rows", "12 to 16 DB Curls"] },
-                    { head: "Then 1 round of", items: ["Max reps Barbell Inverted Rows", "Max reps DB Curls"] },
-                    { head: "Then 3 rounds of", items: ["Max reps Strict Pull-ups", "Max reps DB Shoulder Press"] } ] },
-        { name: "Conditioning", min: 20, clock: { type: "down", min: 20 },
-          transition: ["Water break", "Pick your machine or head out for a jog"],
-          blocks: [ { head: "Zone 2 steady state", items: ["Choose one: Row, Bike, Ski or Jog"] } ],
-          notes: "*Conversational pace.* You should be able to hold a full conversation the entire time. No intervals, no pushing." }
-      ]
-    },
-
-    "2026-12-11": {
-      week: "W3",
-      sections: [
-        { name: "Warm up", min: 8, clock: { type: "down", min: 8 },
-          blocks: [ { head: "Jog 400m or Bike 1km, then coach led", items: ["2 rounds: 5 Clean Extensions, 5 Clean Pulls", "2 rounds: 5 Hang PWR Cleans, 5 Front Squats", "5 PWR Cleans + Front Squat"] } ] },
-        { name: "Strength", min: 20, clock: { type: "emom", every: 60, rounds: 20 },
-          transition: ["Load your bar", "Clear your space", "Coach briefs the clean"],
-          blocks: [ { head: "EMOM for 10 minutes", items: ["PWR Clean + Front Squat"] },
-                    { head: "Then EMOM for 10 minutes", items: ["Hang Clean"] } ],
-          levels: [["1", "Keep it light and work from the hang on both"], ["2", "As written"]] },
-        { name: "Conditioning", min: 20, clock: { type: "up", cap: 20 },
-          transition: ["Water break", "Load your bar @ 155/105", "Find a pull-up spot"],
-          blocks: [ { head: "For time", items: ["800m Run", "5 rounds: 5 Cleans @ 155/105, 10 Toes to Bar", "800m Run"] } ],
-          levels: [["1", "600m Run or 1.5km Bike, lighter barbell, Toe Touch Sit-ups"], ["2", "As written (PWR or Squat)"], ["3", "Squat Cleans @ 185/125"]] }
-      ]
-    },
-
-    "2026-12-12": {
-      week: "W3",
-      sections: [
-        { name: "Warm up", min: 7, clock: { type: "down", min: 7 },
-          blocks: [ { head: "Row-ling", items: ["100m (+/-) with a Burpee penalty"] } ],
-          notes: "Last day for the *toy drop*. Everything goes to Toys for Tots after class." },
-        { name: "Strength", min: 30, clock: { type: "down", min: 30 },
-          transition: ["Set up your bench", "Load your bar", "Coach briefs the lift"],
-          blocks: [ { head: "Bench Press", items: ["A) 5 sets of 5 reps @ 75%", "B) 3 sets of 3 reps @ 85%", "C) Max reps @ 50%"] } ],
+          transition: ["Load your bar in the rack", "Coach briefs the lift"],
+          blocks: [ { head: "Back Squat", items: ["A) 3 sets of 7 reps", "B) 3 sets of 5 reps", "C) 3 sets of 3 reps"] } ],
           notes: "Rest *30 seconds* between sets and *3 minutes* between blocks (A/B/C)." },
         { name: "Conditioning", min: 10, clock: { type: "up", cap: 10 },
-          transition: ["Water break", "Grab a wall ball", "Find your wall"],
-          blocks: [ { head: "For time", items: ["50 Wall Balls @ 20/14", "30 Burpees", "10 Wall Walks"] } ],
-          levels: [["1", "Air Squats, no push-up Burpees and Inch Worms"], ["2", "As written"]] }
+          transition: ["Water break", "Load your bar @ 115/85", "Grab a rope"],
+          blocks: [ { head: "For time", items: ["21 GTO @ 115/85", "90 Double Unders", "15 GTO", "60 Double Unders", "9 GTO", "30 Double Unders"] } ],
+          notes: "Ground to overhead (GTO) can be a *Clean and Jerk* or a *Snatch*.",
+          levels: [["1", "Lighter barbell or Plate GTO, and Singles"], ["2", "As written"], ["3", "Barbell @ 135/95"]] }
+      ]
+    },
+
+    "2026-12-15": {
+      week: "W4",
+      sections: [
+        { name: "Warm up", min: 10, clock: { type: "down", min: 10 },
+          blocks: [ { head: "In partners, AMCAP in 10 minutes", items: ["As many calories as possible"] } ],
+          notes: "Partners only switch *when the coach says so*." },
+        { name: "Conditioning", min: 40, clock: { type: "up", cap: 40 },
+          blocks: [ { head: "20 rounds for time", items: ["5 Pull-ups", "10 Push-ups", "15 Air Squats", "*20/15 Calories (any machine)*"] } ],
+          notes: "The calories are only done on *even rounds*.",
+          levels: [["1", "14 to 16 rounds of Ring Rows, Modified Push-ups and Squats to a target"], ["2", "As written"]] },
+        { name: "Mobility", min: 10, clock: { type: "down", min: 10 },
+          blocks: [ { head: "10+ minutes", items: ["Foam Roll", "Stretch"] } ] }
+      ]
+    },
+
+    "2026-12-16": {
+      week: "W4",
+      sections: [
+        { name: "Warm up", min: 7, clock: { type: "down", min: 7 },
+          blocks: [ { head: "For effort", items: ["7 no push-up Burpees", "7 KB Deadlifts", "7 Russian KB Swings", "21 second Jump Rope"] } ] },
+        { name: "Strength & Conditioning", min: 25, clock: { type: "down", min: 25 },
+          transition: ["Load your bar", "Clear space to burpee over it", "Coach briefs the deadlift"],
+          blocks: [ { head: "20 minutes to establish", items: ["5 rep max Deadlift"] },
+                    { head: "Then immediately, AMRAP in 5 minutes", items: ["Burpees over the bar"] } ],
+          notes: "Everyone starts their burpees when the clock hits *5:00*. Every burpee adds *5 lbs* to your total." },
+        { name: "Conditioning", min: 9, clock: { type: "tabata", work: 20, rest: 10, rounds: 8, sets: 2, setRest: 60 },
+          transition: ["Strip your bar", "Grab a box and your DBs", "Water break"],
+          blocks: [ { head: "Tabata A", items: ["Box Jump overs @ 24/20\""] },
+                    { head: "Rest 1 minute, then Tabata B", items: ["DB Shoulder to Overhead @ 40/20"] } ],
+          levels: [["1", "Plate Jump overs or Box Step overs, and lighter DBs"], ["2", "As written"], ["3", "Box @ 30/24\" and DBs @ 50/30"]] }
+      ]
+    },
+
+    "2026-12-17": {
+      week: "W4",
+      sections: [
+        { name: "Warm up", min: 10, clock: { type: "down", min: 10 },
+          blocks: [ { items: ["Knee Pulls", "Quad Pulls", "Heel Scoops", "Lunges", "High Knees", "Butt Kicks", "Inside Heel Taps (in place)", "Outside Heel Taps (in place)", "Broad Jumps"] } ] },
+        { name: "Conditioning", min: 18, clock: { type: "emom", every: 60, rounds: 18 },
+          transition: ["Grab a wall ball", "Find your shuttle lane"],
+          blocks: [ { head: "EMOM for 18 minutes", items: ["1: Max reps Sit-ups", "2: Max reps Wall Balls @ 20/14", "3: Max Shuttle Runs, 50' (inside)"] } ],
+          notes: "Yes… *conditioning first*.",
+          levels: [["1", "Air Squats"], ["2", "As written"]] },
+        { name: "Strength", min: 20, clock: { type: "up", cap: 20 },
+          transition: ["Water break", "Grab a heavy KB pair and light DBs", "Load the sled"],
+          blocks: [ { head: "For effort", items: ["20 Alt KB Gorilla Rows (heavy)", "40' Sled Push (supah heavy)", "20 DB Reverse Fly (light)", "40' Broad Jumps"] } ],
+          levels: [["1", "Russian KB Swings instead of Broad Jumps"], ["2", "As written"]] }
+      ]
+    },
+
+    "2026-12-18": {
+      week: "W4",
+      sections: [
+        { name: "Warm up", min: 7, clock: { type: "down", min: 7 },
+          blocks: [ { head: "Row-ling", items: ["100m (+/-) with a Burpee penalty"] } ] },
+        { name: "Strength", min: 20, clock: { type: "up", cap: 20 },
+          transition: ["Grab your DBs and a bench", "Find a dip station and a band", "Coach briefs the press"],
+          blocks: [ { head: "4 to 5 rounds", items: ["12 to 16 reps DB Bench Press", "Max reps Dips", "Max reps Banded Triceps Extensions"] } ],
+          levels: [["1", "Bench Dips"], ["2", "As written"]] },
+        { name: "Conditioning", min: 20, clock: { type: "up", cap: 20 },
+          transition: ["Water break", "Find your partner", "Claim a machine and a heavy DB"],
+          blocks: [ { head: "In teams of 2, for time", items: ["200/150 Calories (any machine)", "120 Partner DB Pull Throughs (heavy)"] } ],
+          notes: "Pull throughs: stand *shoulder to shoulder*. The DB starts outside the left athlete, gets pulled through to the partner, then out to their right side, and back." }
+      ]
+    },
+
+    "2026-12-19": {
+      week: "W4",
+      sections: [
+        { name: "Mystery workout", min: 60, clock: { type: "up" },
+          blocks: [ { head: "Presented by Coach Lawrence", items: ["AKA the Law Dawg", "From the firm of Ford and Ford"] } ],
+          notes: "Sick and tired of being sick and tired? Call *1-800-LAW-DAWG*. He will get you stronger than ever." }
       ]
     }
   }
