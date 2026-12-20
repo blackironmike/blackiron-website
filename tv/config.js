@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-12-13.1",
+  version: "2026-12-20.1",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -102,18 +102,45 @@ window.TV_CONFIG = {
     },
 
     {
-      // Saturday's mystery workout, as a late-night lawyer ad. Comes down after Saturday.
-      id: "mystery", type: "explainer", seconds: 14, from: "2026-12-14", until: "2026-12-19", skull: "off",
-      eyebrow: "Paid for by the firm of Ford and Ford",
-      title: ["Mystery", "~workout.~"],
-      lead: "Presented by Coach Lawrence, AKA *the Law Dawg*. Saturday at 9:30 AM.",
-      points: [
-        { title: "Sick and tired of being sick and tired?", text: "Call 1-800-LAW-DAWG. He will get you stronger than ever." },
-        { title: "The workout is sealed", text: "No leaks. No hints. No plea deals. You find out at 9:30." },
-        { title: "He doesn’t get paid unless you sweat", text: "Operators are standing by. They are also doing burpees." }
+      // Christmas week class times. Comes down after Saturday the 26th.
+      id: "holiday-hours", type: "hours", seconds: 12, from: "2026-12-20", until: "2026-12-26", skull: "off",
+      eyebrow: "Christmas week",
+      title: ["Holiday", "~hours.~"],
+      lead: "Monday to Wednesday run the normal class schedule. Then it gets short.",
+      days: [
+        { day: "Mon to Wed", big: "Normal", note: "Dec 21 to 23. Every class as usual." },
+        { date: "2026-12-24", times: ["9:30 AM"], note: "One class. Christmas Eve." },
+        { date: "2026-12-25", closed: true, note: "Merry Christmas." },
+        { date: "2026-12-26", times: ["9:30 AM"], note: "Coach Ev’s Anti-Christmas Eve workout." }
       ],
-      close: "Not a real law firm. Not a real phone number. A real workout.",
-      photo: { src: "/images/team/coach-lawrence.webp", position: "50% 20%" }
+      footer: "chips"
+    },
+
+    {
+      // Week 5 missions, from the Rally Point app. Comes down after Sunday.
+      id: "w5-missions", type: "columns", seconds: 12, from: "2026-12-21", until: "2026-12-27", cycle: true,
+      title: "Week 5 ~missions~",
+      columns: [
+        { heading: "Weekly challenge", items: ["Coach Ev’s workout", "Saturday at 9:30 AM", "Show up for 3 points"] },
+        { heading: "Social challenge", items: ["A travel week photo", "Stay active anywhere", "Post it for 3 points"] },
+        { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "10,000 steps in a day", "Active anywhere: 4 points"] }
+      ],
+      note: "Travel week: Active anywhere points are doubled. Log it at blackironathletics.com/challenge"
+    },
+
+    {
+      // Saturday's coach workout, the morning after Christmas. Comes down after Saturday.
+      id: "coach-ev", type: "explainer", seconds: 14, from: "2026-12-21", until: "2026-12-26", skull: "off",
+      eyebrow: "Saturday • December 26 • 9:30 AM",
+      title: ["Anti-Christmas", "~Eve.~"],
+      lead: "A workout by *Coach Ev*, for the morning after.",
+      points: [
+        { title: "Christmas Eve giveth", text: "Cookies, ham, pie, and a second plate of all three." },
+        { title: "Coach Ev taketh away", text: "One class, one workout. He is not telling anyone what is in it." },
+        { title: "Worth 3 points", text: "Showing up is this week’s weekly challenge. Stretchy pants allowed." }
+      ],
+      close: "All returns handled Saturday at 9:30 AM. No gift receipt needed.",
+      photo: { src: "/images/team/coach-evan.webp", position: "50% 20%" }
     },
 
     {
