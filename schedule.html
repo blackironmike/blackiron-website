@@ -169,6 +169,20 @@
                 <p class="lead">Sixty minutes, programmed in cycles, three levels in every class &mdash; beginners and advanced athletes train side by side.</p>
             </div>
 
+            <!-- Holiday hours, from the Wodify calendar. Hides itself after Saturday, January 2. -->
+            <div class="rv" id="holidayHours" style="margin-top:28px;border:1px solid var(--steel-line);border-left:4px solid var(--yellow);background:var(--coal);padding:22px 24px">
+                <span class="eyebrow">Holiday hours</span>
+                <p style="margin:10px 0 0"><strong style="color:var(--white)">Christmas week.</strong> Thursday, Dec 24: one class at 9:30 AM. Friday, Dec 25: no classes. Saturday, Dec 26: one class at 9:30 AM.</p>
+                <p style="margin:10px 0 0"><strong style="color:var(--white)">New Year&rsquo;s week.</strong> Thursday, Dec 31: 8:30 AM, 9:30 AM and 12:00 PM. Friday, Jan 1: no classes. Saturday, Jan 2: one class at 9:30 AM.</p>
+                <p style="margin:10px 0 0">Every other day runs the normal schedule below. Open gym stays available to members as usual.</p>
+            </div>
+            <script>
+            (function () {
+                var today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago' }).format(new Date());
+                if (today > '2027-01-02') { var n = document.getElementById('holidayHours'); if (n) n.parentNode.removeChild(n); }
+            })();
+            </script>
+
             <div class="schedule-legend rv" style="margin-top:34px">
                 <div class="legend-item"><span class="legend-dot dot-sc"></span> Strength &amp; Conditioning</div>
                 <div class="legend-item"><span class="legend-dot dot-og"></span> Open Gym</div>

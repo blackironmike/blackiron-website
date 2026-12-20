@@ -40,7 +40,9 @@ window.COACH_PROGRAM = {
   // wins over its weekday. An empty list means no classes that day.
   scheduleByDate: {
     "2026-12-24": ["9:30"],   // Christmas Eve: one class
-    "2026-12-25": []          // Christmas Day: closed
+    "2026-12-25": [],         // Christmas Day: no classes
+    "2026-12-31": ["8:30", "9:30", "12:00"],   // New Year's Eve, from the Wodify calendar
+    "2027-01-01": []          // New Year's Day: no classes
   },
   classMinutes: 60,
   // The "next class" countdown starts this many minutes before the day's first class.

@@ -278,7 +278,14 @@ language sql stable security definer set search_path = '' as $$
   select count(*)::int from public.entries e
   where e.challenge_id = m.challenge_id and e.user_id = p_uid and e.status = p_status
     -- Open Gym counts toward "Show up 3 times" (Coach Mike, Nov 29).
-    and (e.category_key = m.category_key or (m.category_key = 'class' and e.category_key = 'open_gym'))
+    -- In a travel week (the week that doubles Active anywhere), an Active
+    -- anywhere day counts toward it too (Coach Mike, Dec 20).
+    and (e.category_key = m.category_key
+         or (m.category_key = 'class' and e.category_key = 'open_gym')
+         or (m.category_key = 'class' and e.category_key = 'active'
+             and exists (select 1 from public.weeks w
+                         where w.challenge_id = m.challenge_id and w.week_no = m.week_no
+                           and w.double_category = 'active')))
     and case
       when m.is_flash then e.mission_id = m.id
       when (select c.per from public.point_categories c where c.challenge_id = m.challenge_id and c.key = m.category_key) = 'once' then true

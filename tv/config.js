@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-12-20.1",
+  version: "2026-12-20.2",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -106,12 +106,27 @@ window.TV_CONFIG = {
       id: "holiday-hours", type: "hours", seconds: 12, from: "2026-12-20", until: "2026-12-26", skull: "off",
       eyebrow: "Christmas week",
       title: ["Holiday", "~hours.~"],
-      lead: "Monday to Wednesday run the normal class schedule. Then it gets short.",
+      lead: "Open gym runs as usual all week, Christmas Day included. Class times below.",
       days: [
         { day: "Mon to Wed", big: "Normal", note: "Dec 21 to 23. Every class as usual." },
         { date: "2026-12-24", times: ["9:30 AM"], note: "One class. Christmas Eve." },
-        { date: "2026-12-25", closed: true, note: "Merry Christmas." },
-        { date: "2026-12-26", times: ["9:30 AM"], note: "Coach Ev’s Anti-Christmas Eve workout." }
+        { date: "2026-12-25", big: "Open gym", note: "No classes. Merry Christmas." },
+        { date: "2026-12-26", times: ["9:30 AM"], note: "We are open. Coach Ev’s Anti-Christmas Eve workout." }
+      ],
+      footer: "chips"
+    },
+
+    {
+      // New Year's week class times, from the Wodify calendar. Goes up Sunday the 27th, comes down after Saturday, January 2.
+      id: "new-year-hours", type: "hours", seconds: 12, from: "2026-12-27", until: "2027-01-02", skull: "off",
+      eyebrow: "New Year’s week",
+      title: ["Holiday", "~hours.~"],
+      lead: "Open gym runs as usual all week, New Year’s Day included. Class times below.",
+      days: [
+        { day: "Mon to Wed", big: "Normal", note: "Dec 28 to 30. Every class as usual." },
+        { date: "2026-12-31", times: ["8:30 AM", "9:30 AM", "12:00 PM"], note: "No 5:15 or 6:15 AM. No evening classes." },
+        { date: "2027-01-01", big: "Open gym", note: "No classes. Happy New Year." },
+        { date: "2027-01-02", times: ["9:30 AM"], note: "Regular Saturday." }
       ],
       footer: "chips"
     },
@@ -123,7 +138,7 @@ window.TV_CONFIG = {
       columns: [
         { heading: "Weekly challenge", items: ["Coach Ev’s workout", "Saturday at 9:30 AM", "Show up for 3 points"] },
         { heading: "Social challenge", items: ["A travel week photo", "Stay active anywhere", "Post it for 3 points"] },
-        { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "10,000 steps in a day", "Active anywhere: 4 points"] }
+        { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "Active anywhere counts too", "10,000 steps in a day"] }
       ],
       note: "Travel week: Active anywhere points are doubled. Log it at blackironathletics.com/challenge"
     },
