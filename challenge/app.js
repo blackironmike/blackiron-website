@@ -29,7 +29,7 @@
   function cat(key) { return S.d.categories.filter(function (c) { return c.key === key; })[0]; }
   // One-week missions that are switched off once their week ends. They leave the
   // category list, so a member's log needs their names from here.
-  var RETIRED = { names: 'Learn two names', team_class: 'Train with your team', new_door: 'Photo at the new gym', january: 'One line for January', toy: 'Toy drop' };
+  var RETIRED = { names: 'Learn two names', team_class: 'Train with your team', new_door: 'Photo at the new gym', january: 'One line for January', toy: 'Toy drop', mobility: 'Mobility minute', new_time: 'New class time' };
   function weekChip() {
     var n = S.d.weeks.length;
     return '<span class="ch-chip">Week ' + Math.max(1, S.d.week_no) + ' of ' + n + '</span>';
