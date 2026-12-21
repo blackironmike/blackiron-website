@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-12-20.2",
+  version: "2026-12-21.1",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -111,7 +111,7 @@ window.TV_CONFIG = {
         { day: "Mon to Wed", big: "Normal", note: "Dec 21 to 23. Every class as usual." },
         { date: "2026-12-24", times: ["9:30 AM"], note: "One class. Christmas Eve." },
         { date: "2026-12-25", big: "Open gym", note: "No classes. Merry Christmas." },
-        { date: "2026-12-26", times: ["9:30 AM"], note: "We are open. Coach Ev’s Anti-Christmas Eve workout." }
+        { date: "2026-12-26", times: ["9:30 AM"], note: "We are open. Coach Ev’s mystery workout." }
       ],
       footer: "chips"
     },
@@ -144,17 +144,17 @@ window.TV_CONFIG = {
     },
 
     {
-      // Saturday's coach workout, the morning after Christmas. Comes down after Saturday.
+      // Saturday's mystery workout by Coach Ev. Comes down after Saturday.
       id: "coach-ev", type: "explainer", seconds: 14, from: "2026-12-21", until: "2026-12-26", skull: "off",
       eyebrow: "Saturday • December 26 • 9:30 AM",
-      title: ["Anti-Christmas", "~Eve.~"],
-      lead: "A workout by *Coach Ev*, for the morning after.",
+      title: ["Mystery", "~workout.~"],
+      lead: "One more present to open. *Coach Ev* wrapped it himself.",
       points: [
-        { title: "Christmas Eve giveth", text: "Cookies, ham, pie, and a second plate of all three." },
-        { title: "Coach Ev taketh away", text: "One class, one workout. He is not telling anyone what is in it." },
+        { title: "Still wrapped", text: "Coach Ev wrote it, and he is not telling anyone what is in it." },
+        { title: "We are open", text: "One class on Saturday, at 9:30 AM. Bring your people." },
         { title: "Worth 3 points", text: "Showing up is this week’s weekly challenge. Stretchy pants allowed." }
       ],
-      close: "All returns handled Saturday at 9:30 AM. No gift receipt needed.",
+      close: "No peeking. It opens Saturday at 9:30 AM.",
       photo: { src: "/images/team/coach-evan.webp", position: "50% 20%" }
     },
 
