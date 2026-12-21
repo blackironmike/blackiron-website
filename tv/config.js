@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-12-21.1",
+  version: "2026-12-21.2",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -111,7 +111,7 @@ window.TV_CONFIG = {
         { day: "Mon to Wed", big: "Normal", note: "Dec 21 to 23. Every class as usual." },
         { date: "2026-12-24", times: ["9:30 AM"], note: "One class. Christmas Eve." },
         { date: "2026-12-25", big: "Open gym", note: "No classes. Merry Christmas." },
-        { date: "2026-12-26", times: ["9:30 AM"], note: "We are open. Coach Ev’s mystery workout." }
+        { date: "2026-12-26", times: ["9:30 AM"], note: "We are open. One Last Present, by Coach Ev." }
       ],
       footer: "chips"
     },
@@ -136,7 +136,7 @@ window.TV_CONFIG = {
       id: "w5-missions", type: "columns", seconds: 12, from: "2026-12-21", until: "2026-12-27", cycle: true,
       title: "Week 5 ~missions~",
       columns: [
-        { heading: "Weekly challenge", items: ["Coach Ev’s workout", "Saturday at 9:30 AM", "Show up for 3 points"] },
+        { heading: "Weekly challenge", items: ["One Last Present", "Saturday at 9:30 AM", "Show up for 3 points"] },
         { heading: "Social challenge", items: ["A travel week photo", "Stay active anywhere", "Post it for 3 points"] },
         { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "Active anywhere counts too", "10,000 steps in a day"] }
       ],
@@ -144,11 +144,11 @@ window.TV_CONFIG = {
     },
 
     {
-      // Saturday's mystery workout by Coach Ev. Comes down after Saturday.
+      // One Last Present: Saturday's mystery workout by Coach Ev. Comes down after Saturday.
       id: "coach-ev", type: "explainer", seconds: 14, from: "2026-12-21", until: "2026-12-26", skull: "off",
       eyebrow: "Saturday • December 26 • 9:30 AM",
-      title: ["Mystery", "~workout.~"],
-      lead: "One more present to open. *Coach Ev* wrapped it himself.",
+      title: ["One last", "~present.~"],
+      lead: "A mystery workout. *Coach Ev* wrapped it himself.",
       points: [
         { title: "Still wrapped", text: "Coach Ev wrote it, and he is not telling anyone what is in it." },
         { title: "We are open", text: "One class on Saturday, at 9:30 AM. Bring your people." },
