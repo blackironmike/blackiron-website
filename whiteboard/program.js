@@ -122,8 +122,8 @@ window.COACH_PROGRAM = {
     "2026-12-26": {
       week: "W5",
       sections: [
-        { name: "Anti-Christmas Eve workout", min: 60, clock: { type: "up" },
-          blocks: [ { head: "Presented by Coach Ev", items: ["Christmas Eve giveth", "Coach Ev taketh away"] } ],
+        { name: "One Last Present", min: 60, clock: { type: "up" },
+          blocks: [ { head: "Presented by Coach Ev", items: ["A mystery workout", "Wrapped by Coach Ev"] } ],
           notes: "The workout stays wrapped until *9:30 AM*. No peeking." }
       ]
     }
