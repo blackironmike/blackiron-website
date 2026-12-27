@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-12-21.2",
+  version: "2026-12-27.2",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -90,72 +90,60 @@ window.TV_CONFIG = {
     },
 
     {
-      // Week 4 missions, from the Rally Point app. Comes down after Sunday.
-      id: "w4-missions", type: "columns", seconds: 12, from: "2026-12-14", until: "2026-12-20", cycle: true,
-      title: "Week 4 ~missions~",
-      columns: [
-        { heading: "Weekly challenge", items: ["Saturday’s mystery workout", "9:30 AM, Coach Lawrence", "Show up for 3 points"] },
-        { heading: "Social challenge", items: ["Who inspires you most?", "Get a photo with them", "Post it for 3 points"] },
-        { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "10,000 steps in a day", "Stretch 5 min after class", "Take a new class time"] }
-      ],
-      note: "Finish all six for the Clean Sweep, +5. Log them at blackironathletics.com/challenge"
-    },
-
-    {
-      // Christmas week class times. Comes down after Saturday the 26th.
-      id: "holiday-hours", type: "hours", seconds: 12, from: "2026-12-20", until: "2026-12-26", skull: "off",
-      eyebrow: "Christmas week",
-      title: ["Holiday", "~hours.~"],
-      lead: "Open gym runs as usual all week, Christmas Day included. Class times below.",
-      days: [
-        { day: "Mon to Wed", big: "Normal", note: "Dec 21 to 23. Every class as usual." },
-        { date: "2026-12-24", times: ["9:30 AM"], note: "One class. Christmas Eve." },
-        { date: "2026-12-25", big: "Open gym", note: "No classes. Merry Christmas." },
-        { date: "2026-12-26", times: ["9:30 AM"], note: "We are open. One Last Present, by Coach Ev." }
-      ],
-      footer: "chips"
-    },
-
-    {
-      // New Year's week class times, from the Wodify calendar. Goes up Sunday the 27th, comes down after Saturday, January 2.
+      // New Year's week. No classes Friday (New Year's Day) or Saturday (new gym buildout), open gym only. Comes down after Saturday.
       id: "new-year-hours", type: "hours", seconds: 12, from: "2026-12-27", until: "2027-01-02", skull: "off",
       eyebrow: "New Year’s week",
       title: ["Holiday", "~hours.~"],
-      lead: "Open gym runs as usual all week, New Year’s Day included. Class times below.",
+      lead: "Three classes Thursday. No classes Friday or Saturday. Open gym every day.",
       days: [
         { day: "Mon to Wed", big: "Normal", note: "Dec 28 to 30. Every class as usual." },
-        { date: "2026-12-31", times: ["8:30 AM", "9:30 AM", "12:00 PM"], note: "No 5:15 or 6:15 AM. No evening classes." },
+        { date: "2026-12-31", times: ["8:30 AM", "9:30 AM", "12:00 PM"], note: "No early or evening classes. Open gym all day." },
         { date: "2027-01-01", big: "Open gym", note: "No classes. Happy New Year." },
-        { date: "2027-01-02", times: ["9:30 AM"], note: "Regular Saturday." }
+        { date: "2027-01-02", big: "Open gym", note: "No classes. New gym buildout." }
       ],
       footer: "chips"
     },
 
     {
-      // Week 5 missions, from the Rally Point app. Comes down after Sunday.
-      id: "w5-missions", type: "columns", seconds: 12, from: "2026-12-21", until: "2026-12-27", cycle: true,
-      title: "Week 5 ~missions~",
+      // Week 6 missions, from the Rally Point app. Comes down after Sunday.
+      id: "w6-missions", type: "columns", seconds: 12, from: "2026-12-28", until: "2027-01-03", cycle: true,
+      title: "Week 6 ~missions~",
       columns: [
-        { heading: "Weekly challenge", items: ["One Last Present", "Saturday at 9:30 AM", "Show up for 3 points"] },
-        { heading: "Social challenge", items: ["A travel week photo", "Stay active anywhere", "Post it for 3 points"] },
+        { heading: "Weekly challenge", items: ["Last workout of 2026", "Thursday, any class", "Show up for 3 points"] },
+        { heading: "Social challenge", items: ["Your 2026 in one photo", "Your best gym moment", "Post it for 3 points"] },
         { heading: "Keep moving", items: ["Show up 3 times, +3 bonus", "Active anywhere counts too", "10,000 steps in a day"] }
       ],
-      note: "Travel week: Active anywhere points are doubled. Log it at blackironathletics.com/challenge"
+      note: "Short week: classes run Monday through Thursday. Log it at blackironathletics.com/challenge"
     },
 
     {
-      // One Last Present: Saturday's mystery workout by Coach Ev. Comes down after Saturday.
-      id: "coach-ev", type: "explainer", seconds: 14, from: "2026-12-21", until: "2026-12-26", skull: "off",
-      eyebrow: "Saturday • December 26 • 9:30 AM",
-      title: ["One last", "~present.~"],
-      lead: "A mystery workout. *Coach Ev* wrapped it himself.",
+      // The last class day of the year. Comes down after Thursday.
+      id: "last-workout", type: "explainer", seconds: 14, from: "2026-12-28", until: "2026-12-31", skull: "off",
+      eyebrow: "Thursday • December 31",
+      title: ["Last workout", "~of 2026.~"],
+      lead: "Close the year *on the floor*.",
       points: [
-        { title: "Still wrapped", text: "Coach Ev wrote it, and he is not telling anyone what is in it." },
-        { title: "We are open", text: "One class on Saturday, at 9:30 AM. Bring your people." },
-        { title: "Worth 3 points", text: "Showing up is this week’s weekly challenge. Stretchy pants allowed." }
+        { title: "Three classes", text: "8:30 AM, 9:30 AM and 12:00 PM. Open gym all day." },
+        { title: "Worth 3 points", text: "Showing up is this week’s weekly challenge." },
+        { title: "Then we build", text: "No classes Friday or Saturday while the new gym comes together." }
       ],
-      close: "No peeking. It opens Saturday at 9:30 AM.",
-      photo: { src: "/images/team/coach-evan.webp", position: "50% 20%" }
+      close: "Box squats, kettlebells and pull-ups. Bring your people.",
+      photo: { src: "/images/training/group-training.webp", position: "50% 40%" }
+    },
+
+    {
+      // Rogue delivery for the new gym, Thursday morning. Members are welcome to help unbox. Comes down after Thursday.
+      id: "rogue-truck", type: "explainer", seconds: 14, from: "2026-12-28", until: "2026-12-31", skull: "off",
+      eyebrow: "Thursday • December 31 • 8 to 10 AM",
+      title: ["New gear", "~arrives.~"],
+      lead: "A truckload from *Rogue* lands Thursday morning.",
+      points: [
+        { title: "Come help us unbox", text: "We are unpacking and unboxing the new equipment. Everyone is welcome." },
+        { title: "Between 8 and 10 AM", text: "Come before or after your class." },
+        { title: "For the new gym", text: "Grand opening Saturday, January 16, right next door." }
+      ],
+      close: "We could use the help.",
+      photo: { src: "/images/heroes/hero-main.webp", position: "50% 50%" }
     },
 
     {
