@@ -40,8 +40,8 @@ window.COACH_PROGRAM = {
   // wins over its weekday. An empty list means no classes that day.
   scheduleByDate: {
     "2026-12-31": ["8:30", "9:30", "12:00"],   // New Year's Eve, from the Wodify calendar
-    "2027-01-01": [],         // New Year's Day: closed
-    "2027-01-02": []          // Closed for the new gym move
+    "2027-01-01": [],         // New Year's Day: no classes, open gym only
+    "2027-01-02": []          // New gym buildout: no classes, open gym only
   },
   classMinutes: 60,
   // The "next class" countdown starts this many minutes before the day's first class.
@@ -93,7 +93,7 @@ window.COACH_PROGRAM = {
           notes: "Rest *3 minutes*, then Part C." },
         { name: "Conditioning C", min: 10, clock: { type: "up", cap: 10 },
           transition: ["Pick your lane: run, bike or row"],
-          blocks: [ { head: "For time", items: ["Run 1 mile", "or Bike 1 km", "or Row 2000m"] } ] }
+          blocks: [ { head: "For time", items: ["Run 1 mile", "or Bike 5 km", "or Row 2000m"] } ] }
       ]
     },
 

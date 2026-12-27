@@ -23,7 +23,7 @@
 window.TV_CONFIG = {
   // Bump this whenever you edit. It shows in the bottom-left corner of every
   // TV, so you can tell at a glance if a screen is stuck on an old version.
-  version: "2026-12-27.1",
+  version: "2026-12-27.2",
 
   timezone: "America/Chicago",
   defaultSeconds: 10,
@@ -90,16 +90,16 @@ window.TV_CONFIG = {
     },
 
     {
-      // New Year's week. Closed Friday (New Year's Day) and Saturday (new gym buildout). Comes down after Saturday.
+      // New Year's week. No classes Friday (New Year's Day) or Saturday (new gym buildout), open gym only. Comes down after Saturday.
       id: "new-year-hours", type: "hours", seconds: 12, from: "2026-12-27", until: "2027-01-02", skull: "off",
       eyebrow: "New Year’s week",
       title: ["Holiday", "~hours.~"],
-      lead: "Three classes Thursday, with open gym all day. Closed Friday and Saturday.",
+      lead: "Three classes Thursday. No classes Friday or Saturday. Open gym every day.",
       days: [
         { day: "Mon to Wed", big: "Normal", note: "Dec 28 to 30. Every class as usual." },
         { date: "2026-12-31", times: ["8:30 AM", "9:30 AM", "12:00 PM"], note: "No early or evening classes. Open gym all day." },
-        { date: "2027-01-01", closed: true, note: "Happy New Year." },
-        { date: "2027-01-02", closed: true, note: "Building out the new gym." }
+        { date: "2027-01-01", big: "Open gym", note: "No classes. Happy New Year." },
+        { date: "2027-01-02", big: "Open gym", note: "No classes. New gym buildout." }
       ],
       footer: "chips"
     },
@@ -125,10 +125,25 @@ window.TV_CONFIG = {
       points: [
         { title: "Three classes", text: "8:30 AM, 9:30 AM and 12:00 PM. Open gym all day." },
         { title: "Worth 3 points", text: "Showing up is this week’s weekly challenge." },
-        { title: "Then we build", text: "Closed Friday and Saturday while the new gym comes together." }
+        { title: "Then we build", text: "No classes Friday or Saturday while the new gym comes together." }
       ],
       close: "Box squats, kettlebells and pull-ups. Bring your people.",
       photo: { src: "/images/training/group-training.webp", position: "50% 40%" }
+    },
+
+    {
+      // Rogue delivery for the new gym, Thursday morning. Members are welcome to help unbox. Comes down after Thursday.
+      id: "rogue-truck", type: "explainer", seconds: 14, from: "2026-12-28", until: "2026-12-31", skull: "off",
+      eyebrow: "Thursday • December 31 • 8 to 10 AM",
+      title: ["New gear", "~arrives.~"],
+      lead: "A truckload from *Rogue* lands Thursday morning.",
+      points: [
+        { title: "Come help us unbox", text: "We are unpacking and unboxing the new equipment. Everyone is welcome." },
+        { title: "Between 8 and 10 AM", text: "Come before or after your class." },
+        { title: "For the new gym", text: "Grand opening Saturday, January 16, right next door." }
+      ],
+      close: "We could use the help.",
+      photo: { src: "/images/heroes/hero-main.webp", position: "50% 50%" }
     },
 
     {
