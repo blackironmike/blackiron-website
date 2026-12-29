@@ -310,7 +310,7 @@ We offer nutrition coaching that can be done remotely. For training, our classes
 
 ## What are your social media accounts?
 
-Follow us on Instagram at https://www.instagram.com/blackironathletics, YouTube at https://www.youtube.com/@blackironathletics, and Facebook at https://www.facebook.com/blackironathletics
+Follow us on Instagram at https://www.instagram.com/blackiron_athletics/, YouTube at https://www.youtube.com/channel/UCF1XjUXEs81OWY70chem6vA, and Facebook at https://www.facebook.com/BlackIronAthletics/
 
 ## What is Foundations?
 
