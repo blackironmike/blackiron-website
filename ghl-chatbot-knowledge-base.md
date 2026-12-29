@@ -24,6 +24,10 @@ mike@blackironathletics.com
 
 Coach-led classes run throughout the day. Check our schedule at https://www.blackironathletics.com/schedule for current class times. Open Gym members have access 7 days a week, between classes and after hours.
 
+## Can I walk in or stop by?
+
+Visits are by appointment. The gym is staffed during coach-led classes, and the rest of the day is private member open gym and personal training. Walk-ins are welcome only when a coach is on site. The best way to see the floor is a free 20-minute consult. Book it at https://www.blackironathletics.com/book
+
 ## What is Open Gym?
 
 Open Gym gives you access to the Black Iron Athletics facility between classes and after hours, 7 days a week. It is not available during class times. Entry is simple and secure with key fob access, and the facility is climate-controlled and well-maintained. You can also follow our structured programming at your own pace.
